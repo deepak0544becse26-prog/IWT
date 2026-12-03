@@ -35,7 +35,7 @@
     button[type="submit"] { background: #0f4c81; color: #ffffff; }
     button[type="reset"] { background: #f1f5f9; color: #0f172a; border-color: #cbd5e1; }
     .status-banner { margin-block-start: 1rem; padding: 0.85rem 1rem; border-radius: 8px; background: #ecfdf5; border: 1px solid #10b981; color: #065f46; display: none; }
-    .status-banner.is-visible { display: block; }
+    .status-banner:target { display: block; }
     :focus-visible { outline: 3px solid #0284c7; outline-offset: 2px; }
   </style>
 </head>
@@ -50,10 +50,10 @@
     <h1>College Online Student Registration Portal</h1>
     <p>
       <strong>Lab 11-12 (CO2):</strong> HTML5 registration form with text fields, password field, radio buttons,
-      checkboxes, dropdown list, textarea, and action buttons.
+      checkboxes, dropdown list, textarea, and action buttons (pure HTML &amp; CSS).
     </p>
 
-    <form id="registration-form" action="#submitted" method="POST" aria-labelledby="form-heading">
+    <form id="registration-form" action="#submitted" method="GET" aria-labelledby="form-heading">
       <h2 id="form-heading">Student Enrollment Details</h2>
 
       <div class="field">
@@ -124,27 +124,10 @@
         <button type="reset">Clear Form</button>
       </div>
 
-      <div id="form-feedback" class="status-banner" role="status" aria-live="polite"></div>
+      <div id="submitted" class="status-banner" role="status">
+        Registration form submitted! Check the URL query parameters in the browser address bar (production backends use <code>method="POST"</code> over HTTPS).
+      </div>
     </form>
   </main>
-
-  <script>
-    const form = document.getElementById('registration-form');
-    const feedback = document.getElementById('form-feedback');
-
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      const data = new FormData(form);
-      const name = (data.get('student_name') || 'Student').toString().trim() || 'Student';
-      const dept = (data.get('department') || 'unspecified department').toString();
-      feedback.textContent = `Registration preview captured for ${name} (${dept}).`;
-      feedback.classList.add('is-visible');
-    });
-
-    form.addEventListener('reset', () => {
-      feedback.textContent = '';
-      feedback.classList.remove('is-visible');
-    });
-  </script>
 </body>
 </html>

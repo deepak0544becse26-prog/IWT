@@ -37,14 +37,25 @@ body {
   text-decoration: none;
 }
 
-.btn-toggle {
-  font: inherit;
-  font-weight: 600;
-  padding: 0.45rem 0.9rem;
-  min-block-size: 44px;
-  border-radius: 8px;
-  border: 1px solid #94a3b8;
+.motion-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   background: #f1f5f9;
+  border: 1px solid #94a3b8;
+  border-radius: 8px;
+  padding: 0.45rem 0.85rem;
+  min-block-size: 44px;
+}
+
+.motion-control input {
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
+  accent-color: #0f4c81;
+}
+
+.btn-toggle {
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -121,13 +132,14 @@ main {
 }
 
 .demo-btn {
+  display: inline-flex;
+  align-items: center;
   font: inherit;
   font-weight: 700;
   min-block-size: 48px;
   padding: 0.7rem 1.2rem;
   border-radius: 10px;
-  border: none;
-  cursor: pointer;
+  text-decoration: none;
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
@@ -180,7 +192,7 @@ main {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .pulse-badge:not(.is-paused)::before {
+  .pulse-badge::before {
     animation: gentle-pulse 1.8s ease-in-out infinite;
   }
 }
@@ -216,9 +228,15 @@ main {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .kf-stage:not(.is-paused) .orbit-ring {
+  .orbit-ring {
     animation: spin-orbit 4s linear infinite;
   }
+}
+
+/* Pure CSS pause mechanism */
+body:has(#pause-motion:checked) .orbit-ring,
+body:has(#pause-motion:checked) .pulse-badge::before {
+  animation-play-state: paused;
 }
 
 @keyframes spin-orbit {

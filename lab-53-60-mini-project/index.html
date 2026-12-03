@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CUIET TechSphere 2026 | Mini Project (Lab 53-60)</title>
-  <meta name="description" content="26CSE0106 Capstone Mini Project integrating semantic HTML5, modern CSS3, Bootstrap 5.3, WCAG accessibility, form validation, and performance optimization.">
+  <meta name="description" content="26CSE0106 Capstone Mini Project integrating semantic HTML5, modern CSS3, Bootstrap 5.3 CSS, WCAG accessibility, form validation, and performance optimization.">
   <meta name="author" content="deepak0544becse26-prog">
   <meta property="og:title" content="CUIET TechSphere 2026 | Chitkara University CSE">
-  <meta property="og:description" content="Complete responsive web application built for 26CSE0106 Lab 53-60.">
+  <meta property="og:description" content="Complete responsive static web application built in pure HTML and CSS for 26CSE0106 Lab 53-60.">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="../assets/media/event-hero-800.jpg" fetchpriority="high">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
@@ -17,30 +17,19 @@
   <a class="skip-link" href="#mini-main">Skip to main content</a>
 
   <header>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark" aria-label="Mini Project">
-      <div class="container">
-        <a class="navbar-brand fw-bold" href="../index.html">TechSphere 2026</a>
-        <button
-          class="navbar-toggler"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#miniNav"
-          aria-controls="miniNav"
-          aria-expanded="false"
-          aria-label="Toggle navigation"
-        >
-          <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse" id="miniNav">
-          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-            <li class="nav-item"><a class="nav-link" href="../index.html">All Labs</a></li>
-            <li class="nav-item"><a class="nav-link active" aria-current="page" href="#hero">Overview</a></li>
-            <li class="nav-item"><a class="nav-link" href="#tracks">Tracks</a></li>
-            <li class="nav-item"><a class="nav-link" href="#schedule">Schedule</a></li>
-            <li class="nav-item"><a class="nav-link" href="#register">Register</a></li>
-          </ul>
-          <button type="button" id="theme-toggle" class="btn btn-outline-light btn-sm">High Contrast Mode</button>
+    <nav class="navbar navbar-dark bg-dark py-3" aria-label="Mini Project">
+      <div class="container d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <a class="navbar-brand fw-bold m-0" href="../index.html">TechSphere 2026</a>
+        <ul class="navbar-nav flex-row flex-wrap gap-3 me-auto">
+          <li class="nav-item"><a class="nav-link py-1" href="../index.html">All Labs</a></li>
+          <li class="nav-item"><a class="nav-link py-1 active" aria-current="page" href="#hero">Overview</a></li>
+          <li class="nav-item"><a class="nav-link py-1" href="#tracks">Tracks</a></li>
+          <li class="nav-item"><a class="nav-link py-1" href="#schedule">Schedule</a></li>
+          <li class="nav-item"><a class="nav-link py-1" href="#register">Register</a></li>
+        </ul>
+        <div class="contrast-switch">
+          <input type="checkbox" id="contrast-toggle" class="visually-hidden">
+          <label for="contrast-toggle" class="btn btn-outline-light btn-sm mb-0">High Contrast Mode</label>
         </div>
       </div>
     </nav>
@@ -55,8 +44,8 @@
             <span class="badge text-bg-danger mb-2">Lab 53-60 Capstone &bull; CO1&ndash;CO6</span>
             <h1 class="hero-title fw-bold mb-3">CUIET TechSphere &mdash; Web &amp; Open Standards Summit 2026</h1>
             <p class="lead text-secondary mb-4">
-              A complete responsive static web application combining semantic HTML5, modern CSS3 layout &amp; motion,
-              Bootstrap 5.3 components, WCAG accessibility, Core Web Vitals optimization, and GitHub Pages deployment.
+              A complete responsive static web application built with pure HTML5, modern CSS3 layout &amp; motion,
+              Bootstrap 5.3 CSS components, WCAG accessibility, Core Web Vitals optimization, and GitHub Pages deployment.
             </p>
             <div class="d-flex flex-wrap gap-2">
               <a class="btn btn-primary btn-lg" href="#register">Register Now</a>
@@ -88,20 +77,28 @@
       </div>
     </section>
 
-    <!-- Tracks Section (Bootstrap Grid + Custom CSS3 Transitions) -->
+    <!-- Tracks Section (Pure CSS Filter + Bootstrap Grid) -->
     <section id="tracks" class="py-5 bg-white border-top border-bottom" aria-labelledby="tracks-heading">
       <div class="container">
         <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
           <div>
             <h2 id="tracks-heading" class="h2 fw-bold mb-1">Summit Workshop Tracks</h2>
-            <p class="text-secondary mb-0">Filter workshops by Course Outcome focus area.</p>
+            <p class="text-secondary mb-0">Filter workshops by Course Outcome focus area (pure HTML &amp; CSS).</p>
           </div>
-          <div class="btn-group" role="group" aria-label="Filter workshop tracks">
-            <button type="button" class="btn btn-outline-primary active track-filter" data-filter="all">All</button>
-            <button type="button" class="btn btn-outline-primary track-filter" data-filter="html">HTML5 &amp; A11y</button>
-            <button type="button" class="btn btn-outline-primary track-filter" data-filter="css">CSS3 &amp; Bootstrap</button>
-            <button type="button" class="btn btn-outline-primary track-filter" data-filter="ops">Testing &amp; Deploy</button>
-          </div>
+          <fieldset class="track-filter-group">
+            <legend class="visually-hidden">Filter workshop tracks</legend>
+            <input class="visually-hidden track-radio" type="radio" name="track" id="track-all" checked>
+            <label class="track-pill" for="track-all">All</label>
+
+            <input class="visually-hidden track-radio" type="radio" name="track" id="track-html">
+            <label class="track-pill" for="track-html">HTML5 &amp; A11y</label>
+
+            <input class="visually-hidden track-radio" type="radio" name="track" id="track-css">
+            <label class="track-pill" for="track-css">CSS3 &amp; Bootstrap</label>
+
+            <input class="visually-hidden track-radio" type="radio" name="track" id="track-ops">
+            <label class="track-pill" for="track-ops">Testing &amp; Deploy</label>
+          </fieldset>
         </div>
 
         <div class="row g-4" id="tracks-grid">
@@ -192,7 +189,7 @@
                 <source src="../assets/media/event-promo.mp4" type="video/mp4">
                 <track src="../assets/media/event-captions.vtt" kind="captions" srclang="en" label="English">
               </video>
-              <p class="small text-secondary mt-2 mb-0">Deferred loading (`preload="none"`) with WebVTT captions.</p>
+              <p class="small text-secondary mt-2 mb-0">Deferred loading (<code>preload="none"</code>) with WebVTT captions.</p>
             </div>
           </div>
         </div>
@@ -205,9 +202,9 @@
         <div class="row justify-content-center">
           <div class="col-12 col-lg-8">
             <h2 id="reg-title" class="h3 fw-bold mb-2">Register for TechSphere 2026</h2>
-            <p class="text-secondary mb-4">All fields use HTML5 constraints with post-interaction feedback.</p>
+            <p class="text-secondary mb-4">All fields use HTML5 constraints with CSS <code>:user-invalid</code> feedback.</p>
 
-            <form id="mini-reg-form" action="#registered" method="POST" class="p-4 border rounded-4 bg-light">
+            <form id="mini-reg-form" action="#reg-confirmed" method="GET" class="p-4 border rounded-4 bg-light">
               <div class="mb-3">
                 <label for="mini-name" class="form-label fw-semibold">Full Name *</label>
                 <span id="mini-name-hint" class="d-block small text-secondary mb-1">2 to 60 characters.</span>
@@ -221,7 +218,6 @@
                   minlength="2"
                   maxlength="60"
                   aria-describedby="mini-name-hint"
-                  data-error="mini-name-err"
                 >
                 <div id="mini-name-err" class="error-msg">
                   <span role="img" aria-label="Error">&#10060;</span> Enter your full name (2&ndash;60 characters).
@@ -242,7 +238,6 @@
                   spellcheck="false"
                   required
                   aria-describedby="mini-email-hint"
-                  data-error="mini-email-err"
                 >
                 <div id="mini-email-err" class="error-msg">
                   <span role="img" aria-label="Error">&#10060;</span> Enter a valid university email address.
@@ -251,7 +246,7 @@
 
               <div class="mb-3">
                 <label for="mini-track" class="form-label fw-semibold">Primary Workshop Track *</label>
-                <select id="mini-track" name="track" class="form-select" required data-error="mini-track-err">
+                <select id="mini-track" name="track" class="form-select" required>
                   <option value="">-- Choose Track --</option>
                   <option value="Semantic HTML5 & Accessibility">Semantic HTML5 &amp; Accessibility</option>
                   <option value="Modern CSS3 & Bootstrap 5.3">Modern CSS3 &amp; Bootstrap 5.3</option>
@@ -263,7 +258,9 @@
               </div>
 
               <button type="submit" class="btn btn-primary btn-lg">Confirm Summit Seat</button>
-              <div id="mini-reg-status" class="alert alert-success mt-3 d-none" role="status" aria-live="polite"></div>
+              <div id="reg-confirmed" class="alert alert-success mt-3 reg-success" role="status">
+                Summit registration submitted! Your chosen track is recorded in the query string.
+              </div>
             </form>
           </div>
         </div>
@@ -277,8 +274,5 @@
       <span>Built by <a class="text-info text-decoration-none" href="https://github.com/deepak0544becse26-prog" target="_blank" rel="noopener noreferrer">deepak0544becse26-prog</a></span>
     </div>
   </footer>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous" defer></script>
-  <script src="app.js" defer></script>
 </body>
 </html>

@@ -180,7 +180,7 @@ textarea {
   font-weight: 600;
 }
 
-.feedback-banner.is-visible {
+.feedback-banner:target {
   display: block;
 }
 

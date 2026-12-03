@@ -96,16 +96,16 @@ select {
   margin-block-start: 0.2rem;
 }
 
-:is(input, select):is(:user-invalid, .user-invalid-fallback) {
+:is(input, select):user-invalid {
   border-color: #d93025;
   background-color: #fef2f2;
 }
 
-:is(input, select):is(:user-invalid, .user-invalid-fallback) + .error-msg {
+:is(input, select):user-invalid + .error-msg {
   display: block;
 }
 
-:is(input, select):is(:user-valid, .user-valid-fallback) {
+:is(input, select):user-valid {
   border-color: #15803d;
 }
 
@@ -152,18 +152,6 @@ button[type="reset"] {
   font-weight: 600;
 }
 
-.success-msg.is-visible {
+.success-msg:target {
   display: block;
-}
-
-.visually-hidden:where(:not(:focus-within, :active)) {
-  position: absolute !important;
-  clip-path: inset(50%) !important;
-  overflow: hidden !important;
-  width: 1px !important;
-  height: 1px !important;
-  margin: -1px !important;
-  padding: 0 !important;
-  border: 0 !important;
-  white-space: nowrap !important;
 }

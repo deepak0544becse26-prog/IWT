@@ -19,8 +19,8 @@
   <main id="main-content" class="container" tabindex="-1">
     <h1>Client-Server Architecture &amp; HTTP Request/Response Lab</h1>
     <p class="lead">
-      Understand how web browsers (clients) communicate with web servers over HTTP/HTTPS, and trigger live
-      <code>fetch()</code> requests you can inspect in Browser Developer Tools (<strong>Network</strong> tab).
+      Understand how web browsers (clients) communicate with web servers over HTTP/HTTPS, and trigger real HTML
+      resource &amp; form requests to inspect in Browser Developer Tools (<strong>Network</strong> tab).
     </p>
 
     <section class="card" aria-labelledby="arch-heading">
@@ -46,30 +46,40 @@
     </section>
 
     <section class="card" aria-labelledby="inspector-heading">
-      <h2 id="inspector-heading">2. Live HTTP Request Inspector (DevTools Demo)</h2>
+      <h2 id="inspector-heading">2. Observe HTTP Requests in Browser Developer Tools</h2>
       <p>
-        Open your browser's Developer Tools (<kbd>F12</kbd> or <kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>I</kbd>), switch to
-        the <strong>Network</strong> tab, and click a button below to observe the live request headers, status, and body.
+        Open Developer Tools (<kbd>F12</kbd> or <kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>I</kbd>), open the
+        <strong>Network</strong> tab, and reload the page or submit the HTML form / links below to inspect the live
+        HTTP status codes, query strings, headers, and response payloads.
       </p>
+
       <div class="btn-row">
-        <button type="button" id="btn-get-sample" class="btn btn-primary">Send GET (200 OK)</button>
-        <button type="button" id="btn-get-missing" class="btn btn-secondary">Send GET (404 Not Found)</button>
-        <button type="button" id="btn-show-headers" class="btn btn-secondary">Inspect Request Summary</button>
+        <a class="btn btn-primary" href="./sample-data.json" target="_blank" rel="noopener">Request JSON (200 OK)</a>
+        <a class="btn btn-secondary" href="./styles.css" target="_blank" rel="noopener">Inspect CSS Asset Request</a>
+        <a class="btn btn-secondary" href="#devtools-guide">View DevTools Checklist</a>
       </div>
 
-      <div class="inspector-output" aria-live="polite" id="http-status" role="status">
-        Ready. Click a button above to trigger an HTTP request.
-      </div>
+      <form class="http-query-form" action="./sample-data.json" method="GET" target="_blank">
+        <label for="query-topic">Send HTTP GET with Query Parameter (<code>?topic=...</code>):</label>
+        <div class="btn-row">
+          <input type="text" id="query-topic" name="topic" value="http-headers" required>
+          <button type="submit" class="btn btn-primary">Send GET Request</button>
+        </div>
+      </form>
 
       <figure>
-        <figcaption id="payload-caption">Captured Response Details:</figcaption>
-        <pre role="region" aria-labelledby="payload-caption" tabindex="0"><code id="http-payload">{
-  "hint": "Click 'Send GET (200 OK)' to fetch ./sample-data.json and inspect its HTTP status and headers."
-}</code></pre>
+        <figcaption id="payload-caption">Embedded Sample JSON Response (<code>&lt;iframe&gt;</code> HTTP GET):</figcaption>
+        <iframe
+          title="Sample HTTP JSON Response"
+          src="./sample-data.json"
+          width="800"
+          height="160"
+          style="inline-size: 100%; border: 1px solid #cbd5e1; border-radius: 8px; background: #ffffff;"
+        ></iframe>
       </figure>
     </section>
 
-    <section class="card" aria-labelledby="methods-heading">
+    <section id="devtools-guide" class="card" aria-labelledby="methods-heading">
       <h2 id="methods-heading">3. Common HTTP Methods &amp; Status Codes</h2>
       <div class="table-wrap">
         <table>
@@ -123,7 +133,5 @@
       <p>26CSE0106 Introduction to Web Technologies &bull; Chitkara University &bull; Lab 1-2</p>
     </div>
   </footer>
-
-  <script src="script.js" defer></script>
 </body>
 </html>

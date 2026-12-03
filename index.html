@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>26CSE0106 Introduction to Web Technologies | IWT Lab Practicals</title>
-  <meta name="description" content="Complete collection of all 24 lab practicals (CO1-CO6) and capstone mini project for 26CSE0106 Introduction to Web Technologies at Chitkara University.">
+  <meta name="description" content="Complete collection of all 24 lab practicals (CO1-CO6) and capstone mini project in pure HTML and CSS for 26CSE0106 Introduction to Web Technologies at Chitkara University.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/portal.css">
 </head>
@@ -33,34 +33,44 @@
         <span class="pill">Session 2026&ndash;2027 &bull; Batch 1st/2026</span>
         <h1 id="labs-heading" tabindex="-1">IWT Lab Plan Practicals (CO1 &ndash; CO6)</h1>
         <p>
-          Complete, standards-compliant implementations of all 24 experiments in the 26CSE0106 Lab Plan,
+          Pure HTML &amp; CSS implementations of all 24 experiments in the 26CSE0106 Lab Plan,
           maintained by <strong>deepak0544becse26-prog</strong> (<code>deepak0544.becse26@chitkara.edu.in</code>).
         </p>
       </div>
 
-      <search class="search-panel">
-        <form id="lab-filter-form" action="#labs-grid" method="GET">
-          <label for="lab-search">Filter practicals by keyword or topic</label>
-          <input type="search" id="lab-search" name="q" placeholder="e.g., Flexbox, Bootstrap, Forms, SEO...">
-        </form>
-        <div class="co-filters" role="group" aria-label="Filter by Course Outcome">
-          <button type="button" class="co-btn is-active" data-co="all">All (24)</button>
-          <button type="button" class="co-btn" data-co="CO1">CO1</button>
-          <button type="button" class="co-btn" data-co="CO2">CO2</button>
-          <button type="button" class="co-btn" data-co="CO3">CO3</button>
-          <button type="button" class="co-btn" data-co="CO4">CO4</button>
-          <button type="button" class="co-btn" data-co="CO5">CO5</button>
-          <button type="button" class="co-btn" data-co="CO6">CO6</button>
+      <fieldset class="search-panel">
+        <legend>Filter practicals by Course Outcome (Pure CSS)</legend>
+        <div class="co-filters">
+          <input class="co-radio" type="radio" name="co-filter" id="co-all" checked>
+          <label class="co-btn" for="co-all">All (24)</label>
+
+          <input class="co-radio" type="radio" name="co-filter" id="co-1">
+          <label class="co-btn" for="co-1">CO1</label>
+
+          <input class="co-radio" type="radio" name="co-filter" id="co-2">
+          <label class="co-btn" for="co-2">CO2</label>
+
+          <input class="co-radio" type="radio" name="co-filter" id="co-3">
+          <label class="co-btn" for="co-3">CO3</label>
+
+          <input class="co-radio" type="radio" name="co-filter" id="co-4">
+          <label class="co-btn" for="co-4">CO4</label>
+
+          <input class="co-radio" type="radio" name="co-filter" id="co-5">
+          <label class="co-btn" for="co-5">CO5</label>
+
+          <input class="co-radio" type="radio" name="co-filter" id="co-6">
+          <label class="co-btn" for="co-6">CO6</label>
         </div>
-        <p id="filter-status" class="status-note" role="status" aria-live="polite">Showing all 24 lab practicals.</p>
-      </search>
+        <p class="status-note">Select any Course Outcome pill above to filter cards without JavaScript.</p>
+      </fieldset>
     </section>
 
     <section id="labs-grid" aria-label="Lab experiments list" class="labs-grid">
       <article class="lab-card" data-co="CO1">
         <div class="card-meta"><span>Lab 1-2</span><span class="co-tag">CO1</span></div>
         <h2>Client-Server Architecture &amp; HTTP</h2>
-        <p>Interactive HTTP request/response inspector for observing status codes and headers in DevTools.</p>
+        <p>HTML resource &amp; form GET inspector for observing HTTP status codes and headers in DevTools.</p>
         <a href="lab-01-02-client-server-http/index.html">Open Practical &rarr;</a>
       </article>
 
@@ -102,28 +112,28 @@
       <article class="lab-card" data-co="CO2">
         <div class="card-meta"><span>Lab 13-14</span><span class="co-tag">CO2</span></div>
         <h2>HTML5 Form Validation</h2>
-        <p>Constraint validation with <code>required</code>, <code>pattern</code>, <code>min</code>/<code>max</code>, <code>:user-invalid</code>, and ARIA error sync.</p>
+        <p>Constraint validation with <code>required</code>, <code>pattern</code>, <code>min</code>/<code>max</code>, and pure CSS <code>:user-invalid</code>.</p>
         <a href="lab-13-14-form-validation/index.html">Open Practical &rarr;</a>
       </article>
 
       <article class="lab-card" data-co="CO2">
         <div class="card-meta"><span>Lab 15-16</span><span class="co-tag">CO2</span></div>
         <h2>Meta Tags, Favicon &amp; Basic SEO</h2>
-        <p>Course webpage with SEO meta tags, Open Graph tags, canonical URL, favicon, and JSON-LD schema.</p>
+        <p>Course webpage with SEO meta tags, Open Graph tags, canonical URL, favicon, and HTML5 Microdata.</p>
         <a href="lab-15-16-seo-meta-course/index.html">Open Practical &rarr;</a>
       </article>
 
       <article class="lab-card" data-co="CO3">
         <div class="card-meta"><span>Lab 17-18</span><span class="co-tag">CO3</span></div>
         <h2>Student Portal UI/UX Design</h2>
-        <p>Intuitive student portal applying navigation hierarchy, clear forms, and live status feedback.</p>
+        <p>Intuitive student portal applying navigation hierarchy, clear forms, and CSS <code>:target</code> feedback.</p>
         <a href="lab-17-18-student-portal-uiux/index.html">Open Practical &rarr;</a>
       </article>
 
       <article class="lab-card" data-co="CO3">
         <div class="card-meta"><span>Lab 19-20</span><span class="co-tag">CO3</span></div>
         <h2>Accessible Student Portal</h2>
-        <p>Skip links, keyboard shortcuts modal (<code>&lt;dialog&gt;</code>), alt text, and WCAG-aligned form labels.</p>
+        <p>Skip links, declarative HTML5 <code>popover</code> shortcuts guide, alt text, and accessible form labels.</p>
         <a href="lab-19-20-accessible-portal/index.html">Open Practical &rarr;</a>
       </article>
 
@@ -151,7 +161,7 @@
       <article class="lab-card" data-co="CO4">
         <div class="card-meta"><span>Lab 27-28</span><span class="co-tag">CO4</span></div>
         <h2>Flexbox Food Menu Catalogue</h2>
-        <p>Responsive cafeteria menu built with Flexbox alignment, wrapping, gap spacing, and category filter.</p>
+        <p>Responsive cafeteria menu built with Flexbox alignment, wrapping, gap spacing, and CSS category filter.</p>
         <a href="lab-27-28-flexbox-catalogue/index.html">Open Practical &rarr;</a>
       </article>
 
@@ -172,7 +182,7 @@
       <article class="lab-card" data-co="CO4">
         <div class="card-meta"><span>Lab 33-34</span><span class="co-tag">CO4</span></div>
         <h2>CSS Transforms &amp; Animations</h2>
-        <p>Compositor-friendly transforms, transitions, and keyframes with <code>prefers-reduced-motion</code> and pause button.</p>
+        <p>Compositor-friendly transforms, transitions, and keyframes with <code>prefers-reduced-motion</code> and CSS pause toggle.</p>
         <a href="lab-33-34-transforms-animations/index.html">Open Practical &rarr;</a>
       </article>
 
@@ -186,7 +196,7 @@
       <article class="lab-card" data-co="CO5">
         <div class="card-meta"><span>Lab 37-38</span><span class="co-tag">CO5</span></div>
         <h2>Bootstrap Student Portal</h2>
-        <p>Responsive Navbar, Cards, Forms, Accordion, and Modal built with Bootstrap 5.3 components.</p>
+        <p>Bootstrap 5.3 CSS Navbar, Cards, Forms, native <code>&lt;details&gt;</code> disclosures, and HTML <code>popover</code>.</p>
         <a href="lab-37-38-bootstrap-student-portal/index.html">Open Practical &rarr;</a>
       </article>
 
@@ -214,14 +224,14 @@
       <article class="lab-card" data-co="CO6">
         <div class="card-meta"><span>Lab 49-52</span><span class="co-tag">CO6</span></div>
         <h2>Website Maintenance &amp; Link Audit</h2>
-        <p>Site-wide maintenance checklist and automated Python link/HTML5/a11y verifier script.</p>
+        <p>Site-wide maintenance checklist using W3C HTML/CSS validators, Link Checker, and DevTools.</p>
         <a href="lab-49-52-website-maintenance/index.html">Open Practical &rarr;</a>
       </article>
 
       <article class="lab-card featured-card" data-co="CO1 CO2 CO3 CO4 CO5 CO6">
         <div class="card-meta"><span>Lab 53-60</span><span class="co-tag">CO1&ndash;CO6</span></div>
         <h2>Capstone Mini Project: TechSphere 2026</h2>
-        <p>Full responsive site integrating HTML5, CSS3, Bootstrap 5.3, WCAG accessibility, optimization, and deployment.</p>
+        <p>Full responsive site in pure HTML &amp; CSS integrating HTML5, CSS3, Bootstrap 5.3 CSS, accessibility, and optimization.</p>
         <a href="lab-53-60-mini-project/index.html">Launch Mini Project &rarr;</a>
       </article>
     </section>
@@ -232,38 +242,5 @@
       <p>26CSE0106 Introduction to Web Technologies &bull; Chitkara University &bull; deepak0544becse26-prog</p>
     </div>
   </footer>
-
-  <script>
-    const searchInput = document.getElementById('lab-search');
-    const coButtons = document.querySelectorAll('.co-btn');
-    const cards = document.querySelectorAll('.lab-card');
-    const status = document.getElementById('filter-status');
-    document.getElementById('lab-filter-form').addEventListener('submit', (e) => e.preventDefault());
-
-    let activeCo = 'all';
-
-    function applyFilter() {
-      const q = searchInput.value.trim().toLowerCase();
-      let visible = 0;
-      cards.forEach((card) => {
-        const coMatch = activeCo === 'all' || card.dataset.co.split(' ').includes(activeCo);
-        const textMatch = !q || card.textContent.toLowerCase().includes(q);
-        const show = coMatch && textMatch;
-        card.hidden = !show;
-        if (show) visible += 1;
-      });
-      status.textContent = `Showing ${visible} of ${cards.length} lab practicals.`;
-    }
-
-    searchInput.addEventListener('input', applyFilter);
-    coButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        coButtons.forEach((b) => b.classList.remove('is-active'));
-        btn.classList.add('is-active');
-        activeCo = btn.dataset.co;
-        applyFilter();
-      });
-    });
-  </script>
 </body>
 </html>

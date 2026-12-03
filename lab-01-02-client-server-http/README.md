@@ -1,11 +1,10 @@
 # Lab 1-2: Client-Server Architecture & HTTP Observation
 
 **Course Outcome:** CO1  
-**Objective:** Explain Client-Server Architecture and observe HTTP Requests and Responses using Browser Developer Tools.
+**Objective:** Explain Client-Server Architecture and observe HTTP Requests and Responses using Browser Developer Tools (implemented with pure HTML and CSS).
 
 ## Steps to Observe in Browser Developer Tools
-1. Serve the repository over HTTP (e.g., `python3 -m http.server 8080` from repo root).
-2. Open `http://localhost:8080/lab-01-02-client-server-http/index.html`.
-3. Press `F12` (or `Cmd + Option + I` on macOS) and open the **Network** tab.
-4. Click **Send GET (200 OK)** and **Send GET (404 Not Found)** to observe:
-   - Request URL, Request Method (`GET`), Status Code (`200` / `404`), Request Headers, Response Headers, and Response Body.
+1. Open the page in a browser (via GitHub Pages or any static HTTP server).
+2. Press `F12` (or `Cmd + Option + I` on macOS) and open the **Network** tab.
+3. Reload the page or submit the HTML `GET` form / resource links to inspect:
+   - Request URL, Request Method (`GET`), Query Parameters, Status Code (`200` / `304`), Request Headers, Response Headers, and Response Body.

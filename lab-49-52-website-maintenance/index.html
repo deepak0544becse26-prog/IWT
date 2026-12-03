@@ -18,7 +18,6 @@
     caption { text-align: start; font-weight: 700; color: #475569; margin-block-end: 0.5rem; }
     th, td { border: 1px solid #cbd5e1; padding: 0.65rem 0.75rem; text-align: start; }
     thead th { background: #f1f5f9; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 1rem; border-radius: 8px; overflow-x: auto; }
     footer { border-block-start: 1px solid #cbd5e1; padding-block: 1.25rem; color: #475569; font-size: 0.9rem; }
     :focus-visible { outline: 3px solid #0284c7; outline-offset: 2px; }
   </style>
@@ -33,8 +32,9 @@
   <main class="container">
     <h1>Deployed Website Maintenance &amp; Quality Audit</h1>
     <p>
-      <strong>Lab 49-52 (CO6):</strong> Periodic content updates, automated broken-link checking, HTML5 &amp; CSS3
-      validation, accessibility checks, and responsive verification across mobile, tablet, and desktop viewports.
+      <strong>Lab 49-52 (CO6):</strong> Periodic content updates, broken-link checks, HTML5 &amp; CSS3 validation via
+      W3C tools, accessibility checks, and responsive verification across mobile, tablet, and desktop viewports
+      (pure HTML &amp; CSS repository).
     </p>
 
     <section aria-labelledby="checklist-title">
@@ -52,36 +52,36 @@
           <tbody>
             <tr>
               <th scope="row">Broken Links &amp; Assets</th>
-              <td>Automated Python crawler (<code>scripts/verify_repo.py</code>) across all HTML pages</td>
+              <td>W3C Link Checker &amp; Browser DevTools Network inspection across all 24 lab pages</td>
               <td>Every local <code>href</code>, <code>src</code>, and fragment anchor resolves cleanly (excluding intentional <code>buggy.html</code>).</td>
             </tr>
             <tr>
               <th scope="row">HTML5 &amp; Accessibility</th>
-              <td>Doctype, <code>lang</code>, unique <code>&lt;title&gt;</code>, single <code>&lt;h1&gt;</code>, <code>alt</code> text, form labels</td>
-              <td>Zero missing alt texts, zero unlabeled controls, semantic landmarks present on all pages.</td>
+              <td><a href="https://validator.w3.org" target="_blank" rel="noopener noreferrer">W3C Markup Validator</a> &amp; Lighthouse Accessibility audit</td>
+              <td>Doctype, <code>lang</code>, unique <code>&lt;title&gt;</code>, single <code>&lt;h1&gt;</code>, <code>alt</code> text, and explicit <code>&lt;label for&gt;</code> verified.</td>
             </tr>
             <tr>
               <th scope="row">CSS &amp; Responsiveness</th>
-              <td>Viewport meta, fluid <code>clamp()</code>, dynamic <code>dvh</code>, <code>minmax()</code> grids</td>
+              <td><a href="https://jigsaw.w3.org/css-validator/" target="_blank" rel="noopener noreferrer">W3C CSS Validator</a> &amp; DevTools Device Toolbar</td>
               <td>No horizontal overflow at 375px (mobile), 768px (tablet), or 1280px (desktop).</td>
             </tr>
             <tr>
               <th scope="row">Content Freshness</th>
               <td>Course metadata updated for Session 2026&ndash;2027, Batch 1st/2026</td>
-              <td>All lab indices and syllabus references match the 26CSE0106 Lab Plan.</td>
+              <td>All lab indices and syllabus references match the 26CSE0106 Lab Plan with pure HTML &amp; CSS.</td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <section aria-labelledby="script-title">
-      <h2 id="script-title">Automated Verification Command</h2>
-      <p>Run the repository maintenance script locally after any content or stylesheet update:</p>
-      <figure>
-        <figcaption id="verify-cmd-cap">Execute site-wide link and HTML5 accessibility audit:</figcaption>
-        <pre role="region" aria-labelledby="verify-cmd-cap" tabindex="0"><code>python3 scripts/verify_repo.py</code></pre>
-      </figure>
+    <section aria-labelledby="tools-title">
+      <h2 id="tools-title">Standard Web Maintenance Tools</h2>
+      <ul>
+        <li><a href="https://validator.w3.org/" target="_blank" rel="noopener noreferrer">W3C Nu HTML5 Validator</a></li>
+        <li><a href="https://jigsaw.w3.org/css-validator/" target="_blank" rel="noopener noreferrer">W3C CSS Validation Service</a></li>
+        <li><a href="https://validator.w3.org/checklink" target="_blank" rel="noopener noreferrer">W3C Link Checker</a></li>
+      </ul>
     </section>
   </main>
 

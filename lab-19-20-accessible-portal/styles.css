@@ -124,7 +124,12 @@ main {
 
 label { font-weight: 600; }
 .hint { color: var(--muted); font-size: 0.9rem; }
-.error-text { color: #b91c1c; font-weight: 600; font-size: 0.9rem; }
+.error-text {
+  display: none;
+  color: #b91c1c;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
 
 input[type="text"],
 input[type="email"] {
@@ -136,9 +141,17 @@ input[type="email"] {
   border-radius: 8px;
 }
 
-input[aria-invalid="true"] {
+input:user-invalid {
   border-color: #b91c1c;
   background: #fef2f2;
+}
+
+input:user-invalid + .error-text {
+  display: block;
+}
+
+input:user-valid {
+  border-color: #15803d;
 }
 
 fieldset {
@@ -174,19 +187,30 @@ legend { font-weight: 700; padding-inline: 0.4rem; }
 .btn-secondary { background: #e2e8f0; color: var(--ink); border-color: #64748b; }
 
 .status-box {
+  display: none;
   margin-block-start: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: 8px;
+  background: #ecfdf5;
+  border: 1px solid #10b981;
   font-weight: 600;
   color: #065f46;
 }
 
-dialog {
+.status-box:target {
+  display: block;
+}
+
+.shortcuts-popover {
   max-inline-size: min(90dvw, 34rem);
   border: 2px solid var(--accent);
   border-radius: 12px;
   padding: 1.5rem;
+  background: #ffffff;
+  color: var(--ink);
 }
 
-dialog::backdrop {
+.shortcuts-popover::backdrop {
   background: rgba(15, 23, 42, 0.55);
 }
 

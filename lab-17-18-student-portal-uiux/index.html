@@ -28,13 +28,15 @@
       <h1>Student Academic Portal</h1>
       <p>
         Designed around clarity, consistency, visual hierarchy, and immediate system feedback so students can check
-        deadlines, inspect grades, and raise support tickets without friction.
+        deadlines, inspect grades, and raise support tickets using pure HTML and CSS.
       </p>
       <div class="action-row">
         <a class="btn btn-primary" href="#helpdesk">Submit Support Ticket</a>
-        <button type="button" id="sync-btn" class="btn btn-outline">Check Attendance Status</button>
+        <a class="btn btn-outline" href="#attendance-status">Check Attendance Status</a>
       </div>
-      <div id="sync-feedback" class="feedback-banner" role="status" aria-live="polite"></div>
+      <div id="attendance-status" class="feedback-banner is-info" role="status">
+        Attendance verified: All subjects are above the 75% eligibility threshold (26CSE0106: 94%).
+      </div>
     </section>
 
     <section id="courses" aria-labelledby="courses-heading">
@@ -62,7 +64,7 @@
       <h2 id="helpdesk-heading">Quick Student Help Desk Request</h2>
       <p class="hint">Need a timetable correction or lab access? Submit a concise request for immediate confirmation.</p>
 
-      <form id="ticket-form" action="#submitted" method="POST">
+      <form id="ticket-form" action="#ticket-submitted" method="GET">
         <div class="field">
           <label for="ticket-topic">Request Category</label>
           <select id="ticket-topic" name="topic" required>
@@ -79,7 +81,9 @@
         </div>
 
         <button type="submit" class="btn btn-primary">Send Request</button>
-        <div id="ticket-feedback" class="feedback-banner" role="status" aria-live="polite"></div>
+        <div id="ticket-submitted" class="feedback-banner is-success" role="status">
+          Support request logged! Confirmation details are recorded in the URL query string.
+        </div>
       </form>
     </section>
   </main>
@@ -89,26 +93,5 @@
       <p>Chitkara University Student Portal Prototype &bull; Lab 17-18 UI/UX</p>
     </div>
   </footer>
-
-  <script>
-    const syncBtn = document.getElementById('sync-btn');
-    const syncFeedback = document.getElementById('sync-feedback');
-    const ticketForm = document.getElementById('ticket-form');
-    const ticketFeedback = document.getElementById('ticket-feedback');
-
-    syncBtn.addEventListener('click', () => {
-      syncFeedback.textContent = 'Attendance synced: All subjects are above the 75% eligibility threshold.';
-      syncFeedback.classList.add('is-visible', 'is-info');
-    });
-
-    ticketForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const topic = document.getElementById('ticket-topic').value;
-      const ticketId = Math.floor(1000 + Math.random() * 9000);
-      ticketFeedback.textContent = `Ticket #CUIET-${ticketId} logged under "${topic}". Confirmation sent to your university email.`;
-      ticketFeedback.classList.add('is-visible', 'is-success');
-      ticketForm.reset();
-    });
-  </script>
 </body>
 </html>
