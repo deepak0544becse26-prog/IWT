@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 29-30: Campus Dispatch | Responsive News Portal</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#news-main">Skip to news stories</a>
+
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <div>
+        <p class="dateline">Chitkara Campus Dispatch &bull; Lab 29-30 (CO4)</p>
+        <a class="masthead-title" href="../index.html">&larr; All Practicals / Responsive News</a>
+      </div>
+      <nav aria-label="News sections">
+        <ul class="nav-list">
+          <li><a href="#top-story" aria-current="page">Top Story</a></li>
+          <li><a href="#tech-desk">Tech Desk</a></li>
+          <li><a href="#briefs">Briefs</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="news-main" class="container" tabindex="-1">
+    <section id="top-story" class="hero-feature">
+      <div class="hero-copy">
+        <span class="kicker">Breaking &bull; Mobile-First Media Queries</span>
+        <h1>CSE Department Launches 2026 Open Web Standards &amp; Accessibility Studio</h1>
+        <p>
+          Designed across mobile, tablet, and desktop breakpoints using dynamic viewport units (<code>dvh</code>/<code>dvw</code>),
+          fluid <code>clamp()</code> typography, and relative <code>rem</code>/<code>em</code> spacing.
+        </p>
+      </div>
+      <figure class="hero-media">
+        <img
+          src="../assets/media/event-hero-800.png"
+          alt="Chitkara Open Web Standards Studio banner"
+          width="800"
+          height="450"
+          fetchpriority="high"
+        >
+        <figcaption>Studio orientation kicks off in Turing Block Auditorium.</figcaption>
+      </figure>
+    </section>
+
+    <div class="portal-columns">
+      <section id="tech-desk" aria-labelledby="desk-heading">
+        <h2 id="desk-heading">Latest from the Tech Desk</h2>
+        <div class="articles-grid">
+          <article class="news-card">
+            <span class="cat">Responsive CSS</span>
+            <h3>Why Dynamic Viewport Units (dvh) Beat Legacy vh on Mobile</h3>
+            <p>
+              Mobile browser toolbars expand and collapse on scroll. Using <code>min-block-size: 40dvh</code> keeps
+              hero banners sized reliably without clipping call-to-action buttons.
+            </p>
+          </article>
+
+          <article class="news-card">
+            <span class="cat">Typography</span>
+            <h3>Fluid Scaling with clamp() Respects Browser Zoom</h3>
+            <p>
+              Combining <code>rem</code> minimums and maximums with viewport-relative slopes scales headings smoothly
+              while preserving 200% zoom compliance under WCAG 1.4.4.
+            </p>
+          </article>
+
+          <article class="news-card">
+            <span class="cat">Breakpoints</span>
+            <h3>Three-Tier Layout: 1 Column &rarr; 2 Columns &rarr; Editorial Sidebar</h3>
+            <p>
+              Resize your browser window across <code>640px</code> (tablet) and <code>1024px</code> (desktop) to watch
+              the grid adapt cleanly without horizontal scroll.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <aside id="briefs" class="briefs-rail" aria-labelledby="briefs-heading">
+        <h2 id="briefs-heading">Campus Briefs</h2>
+        <ul>
+          <li><strong>CAT 3 Schedule:</strong> CSS3 &amp; Bootstrap evaluations begin next Monday.</li>
+          <li><strong>GitHub Pages Workshop:</strong> Static deployment clinic at 3:00 PM in Lab 4.</li>
+          <li><strong>W3C Check:</strong> All mini-project templates must pass HTML5 validation cleanly.</li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>26CSE0106 Lab 29-30 &bull; Responsive News Portal (Mobile, Tablet &amp; Desktop)</p>
+    </div>
+  </footer>
+</body>
+</html>

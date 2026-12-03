@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 27-28: Responsive Campus Food Menu | CSS Flexbox</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container toolbar">
+      <a class="brand" href="../index.html">&larr; All IWT Practicals</a>
+      <span class="pill">Lab 27-28 &bull; CSS Flexbox</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Campus Cafeteria Menu &mdash; CSS Flexbox Catalogue</h1>
+    <p class="lead">
+      <strong>Lab 27-28 (CO4):</strong> Responsive food menu built with Flexbox for alignment, spacing (<code>gap</code>),
+      direction (<code>row</code>/<code>column</code>), wrapping (<code>flex-wrap: wrap</code>), and flexible sizing.
+    </p>
+
+    <section aria-labelledby="filter-heading" class="filter-bar">
+      <h2 id="filter-heading" class="visually-hidden">Menu Categories</h2>
+      <button type="button" class="chip is-active" data-cat="all">All Items</button>
+      <button type="button" class="chip" data-cat="breakfast">Breakfast</button>
+      <button type="button" class="chip" data-cat="meals">Hot Meals</button>
+      <button type="button" class="chip" data-cat="beverages">Beverages</button>
+      <span class="cart-summary" id="cart-summary" role="status" aria-live="polite">Tray: 0 items</span>
+    </section>
+
+    <section aria-labelledby="menu-heading">
+      <h2 id="menu-heading">Today&rsquo;s Specials</h2>
+      <div class="menu-flex" id="menu-flex">
+        <article class="menu-card" data-category="breakfast">
+          <div class="card-top">
+            <span class="cat-label">Breakfast</span>
+            <span class="price-tag">&#8377;70</span>
+          </div>
+          <h3>Masala Dosa &amp; Sambhar</h3>
+          <p>Crisp fermented rice crepe served with coconut chutney and hot lentil sambhar.</p>
+          <div class="card-foot">
+            <span class="prep-time">10 mins</span>
+            <button type="button" class="add-btn" data-item="Masala Dosa">Add to Tray</button>
+          </div>
+        </article>
+
+        <article class="menu-card" data-category="meals">
+          <div class="card-top">
+            <span class="cat-label">Hot Meals</span>
+            <span class="price-tag">&#8377;120</span>
+          </div>
+          <h3>Paneer Tikka Rice Bowl</h3>
+          <p>Spiced grilled cottage cheese over steamed basmati rice with mint yogurt dressing.</p>
+          <div class="card-foot">
+            <span class="prep-time">15 mins</span>
+            <button type="button" class="add-btn" data-item="Paneer Bowl">Add to Tray</button>
+          </div>
+        </article>
+
+        <article class="menu-card" data-category="meals">
+          <div class="card-top">
+            <span class="cat-label">Hot Meals</span>
+            <span class="price-tag">&#8377;95</span>
+          </div>
+          <h3>Whole-Wheat Veg Wrap</h3>
+          <p>Roasted bell peppers, chickpeas, greens, and garlic hummus rolled fresh to order.</p>
+          <div class="card-foot">
+            <span class="prep-time">8 mins</span>
+            <button type="button" class="add-btn" data-item="Veg Wrap">Add to Tray</button>
+          </div>
+        </article>
+
+        <article class="menu-card" data-category="breakfast">
+          <div class="card-top">
+            <span class="cat-label">Breakfast</span>
+            <span class="price-tag">&#8377;60</span>
+          </div>
+          <h3>Poha &amp; Roasted Peanuts</h3>
+          <p>Light flattened rice tempered with curry leaves, mustard seeds, and fresh lemon.</p>
+          <div class="card-foot">
+            <span class="prep-time">6 mins</span>
+            <button type="button" class="add-btn" data-item="Poha">Add to Tray</button>
+          </div>
+        </article>
+
+        <article class="menu-card" data-category="beverages">
+          <div class="card-top">
+            <span class="cat-label">Beverages</span>
+            <span class="price-tag">&#8377;55</span>
+          </div>
+          <h3>Iced Filter Cold Coffee</h3>
+          <p>Double-shot South Indian decoction blended with chilled milk and minimal sugar.</p>
+          <div class="card-foot">
+            <span class="prep-time">4 mins</span>
+            <button type="button" class="add-btn" data-item="Cold Coffee">Add to Tray</button>
+          </div>
+        </article>
+
+        <article class="menu-card" data-category="beverages">
+          <div class="card-top">
+            <span class="cat-label">Beverages</span>
+            <span class="price-tag">&#8377;40</span>
+          </div>
+          <h3>Fresh Mint Lemonade</h3>
+          <p>Pressed lime juice with crushed mint leaves and sparkling chilled water.</p>
+          <div class="card-foot">
+            <span class="prep-time">3 mins</span>
+            <button type="button" class="add-btn" data-item="Mint Lemonade">Add to Tray</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>26CSE0106 Lab 27-28 &bull; CSS Flexbox Responsive Catalogue</p>
+    </div>
+  </footer>
+
+  <script>
+    const chips = document.querySelectorAll('.chip');
+    const cards = document.querySelectorAll('.menu-card');
+    const summary = document.getElementById('cart-summary');
+    let count = 0;
+
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        chips.forEach((c) => c.classList.remove('is-active'));
+        chip.classList.add('is-active');
+        const target = chip.dataset.cat;
+        cards.forEach((card) => {
+          card.hidden = target !== 'all' && card.dataset.category !== target;
+        });
+      });
+    });
+
+    document.querySelectorAll('.add-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        count += 1;
+        summary.textContent = `Tray: ${count} item${count === 1 ? '' : 's'} (last added: ${btn.dataset.item})`;
+      });
+    });
+  </script>
+</body>
+</html>

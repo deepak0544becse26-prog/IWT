@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 7-8: Course Information | Lists &amp; Tables</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; color: #0f172a; background: #f8fafc; }
+    .container { inline-size: min(100% - 2rem, 64rem); margin-inline: auto; }
+    header { background: #ffffff; border-block-end: 1px solid #cbd5e1; padding-block: 0.9rem; }
+    nav ul { display: flex; flex-wrap: wrap; gap: 1rem; list-style: none; margin: 0; padding: 0; }
+    nav a { color: #0f4c81; font-weight: 600; text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    main { padding-block: 2rem; }
+    section { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 1.35rem; margin-block-end: 1.5rem; }
+    .table-wrap { overflow-x: auto; }
+    table { inline-size: 100%; border-collapse: collapse; margin-block-start: 0.75rem; }
+    caption { text-align: start; font-weight: 600; color: #334155; margin-block-end: 0.5rem; }
+    th, td { border: 1px solid #cbd5e1; padding: 0.65rem 0.75rem; text-align: start; }
+    thead th { background: #f1f5f9; }
+    footer { border-block-start: 1px solid #cbd5e1; padding-block: 1.25rem; color: #475569; font-size: 0.9rem; }
+    :focus-visible { outline: 3px solid #0284c7; outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav aria-label="Course navigation">
+        <ul>
+          <li><a href="../index.html">&larr; All Labs</a></li>
+          <li><a href="#syllabus-modules">Syllabus Modules</a></li>
+          <li><a href="#study-steps">Preparation Steps</a></li>
+          <li><a href="#assessment-table">Evaluation Matrix</a></li>
+          <li><a href="#references">References</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>26CSE0106 &mdash; Introduction to Web Technologies</h1>
+    <p>
+      <strong>Lab 7-8 (CO2):</strong> Course information page demonstrating ordered lists, unordered lists,
+      nested lists, semantic HTML tables, and navigation hyperlinks.
+    </p>
+
+    <section id="syllabus-modules">
+      <h2>Course Modules (Unordered &amp; Nested Lists)</h2>
+      <ul>
+        <li>
+          <strong>Unit 1: Web Foundations (CO1)</strong>
+          <ul>
+            <li>World Wide Web Evolution &amp; Client-Server Architecture</li>
+            <li>HTTP/HTTPS Request-Response Cycle &amp; Status Codes</li>
+            <li>DNS Resolution, TLDs, Absolute &amp; Relative URLs</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Unit 2: Semantic HTML5 &amp; Forms (CO2)</strong>
+          <ul>
+            <li>Semantic Landmarks, Lists, Tables &amp; Media</li>
+            <li>HTML5 Forms, Input Types &amp; Constraint Validation</li>
+            <li>Metadata, Favicon &amp; Basic SEO Practices</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Unit 3: UI/UX, CSS3 &amp; Bootstrap (CO3&ndash;CO5)</strong>
+          <ul>
+            <li>Accessibility (WCAG) &amp; Usability Principles</li>
+            <li>Box Model, Flexbox, Media Queries &amp; Keyframes</li>
+            <li>Bootstrap 5.3 Grid System &amp; Responsive Components</li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+
+    <section id="study-steps">
+      <h2>Recommended Lab Workflow (Ordered List)</h2>
+      <ol>
+        <li>Review the module topic and MDN reference link before the lab session.</li>
+        <li>
+          Structure the HTML5 document cleanly:
+          <ol type="a">
+            <li>Declare <code>&lt;!DOCTYPE html&gt;</code> and document language.</li>
+            <li>Group sections using semantic landmarks.</li>
+          </ol>
+        </li>
+        <li>Test layout responsiveness and inspect network/DOM behavior in DevTools.</li>
+        <li>Validate HTML and CSS using W3C Validator before committing to GitHub.</li>
+      </ol>
+    </section>
+
+    <section id="assessment-table">
+      <h2>Evaluation &amp; Course Outcome Mapping</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>Continuous Assessment Components (26CSE0106 &bull; 4 Credits)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Component</th>
+              <th scope="col">Syllabus Covered</th>
+              <th scope="col">Course Outcomes</th>
+              <th scope="col">Weightage</th>
+              <th scope="col">Max Marks</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">CAT 1</th>
+              <td>Lectures 1 &ndash; 7</td>
+              <td>CO1, CO2</td>
+              <td>25%</td>
+              <td>25</td>
+            </tr>
+            <tr>
+              <th scope="row">CAT 2</th>
+              <td>Lectures 8 &ndash; 15</td>
+              <td>CO2, CO3, CO4</td>
+              <td>25%</td>
+              <td>25</td>
+            </tr>
+            <tr>
+              <th scope="row">CAT 3</th>
+              <td>Lectures 16 &ndash; 23</td>
+              <td>CO3, CO4</td>
+              <td>25%</td>
+              <td>25</td>
+            </tr>
+            <tr>
+              <th scope="row">CAT 4 &amp; CAT 5</th>
+              <td>Lectures 1 &ndash; 30 (Best-of-Four Policy)</td>
+              <td>CO1 &ndash; CO6</td>
+              <td>25% each</td>
+              <td>25 each</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="references">
+      <h2>Official E-Library References</h2>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web" target="_blank" rel="noopener noreferrer">MDN Web Docs</a></li>
+        <li><a href="https://getbootstrap.com" target="_blank" rel="noopener noreferrer">Bootstrap Official Documentation</a></li>
+        <li><a href="https://validator.w3.org" target="_blank" rel="noopener noreferrer">W3C Markup Validation Service</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>26CSE0106 Course Information &bull; <a href="#syllabus-modules">Back to top</a></p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 21-22: Introduction to CSS3 | Inline, Internal &amp; External</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <!-- 3. External CSS -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- 2. Internal CSS -->
+  <style>
+    .internal-css-box {
+      background-color: #ecfeff;
+      border-inline-start: 5px solid #0891b2;
+      padding: 1.15rem;
+      border-radius: 8px;
+    }
+    .internal-css-box h3 {
+      color: #155e75;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      font-size: 0.95rem;
+      margin-block-start: 0;
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="container">
+      <a href="../index.html">&larr; All IWT Practicals</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Introduction to CSS3: Styling Methods, Units &amp; Typography</h1>
+    <p class="intro">
+      <strong>Lab 21-22 (CO4):</strong> Demonstrates Inline, Internal, and External CSS along with color formats
+      (Hex, RGB, HSL), CSS units (<code>px</code>, <code>rem</code>, <code>em</code>, <code>%</code>, <code>ch</code>),
+      and typography properties.
+    </p>
+
+    <section class="panel">
+      <h2>1. Three Ways to Apply CSS</h2>
+      <div class="methods-grid">
+        <!-- 1. Inline CSS demonstration (required by Lab 21-22 syllabus) -->
+        <article style="background-color: #fff7ed; border-left: 5px solid #ea580c; padding: 1.15rem; border-radius: 8px;">
+          <h3 style="color: #9a3412; margin-top: 0; font-size: 0.95rem; text-transform: uppercase;">Inline CSS (style attribute)</h3>
+          <p style="margin-bottom: 0;">Styled directly on the HTML element using the <code>style="..."</code> attribute. Useful for quick demos or dynamic CSS custom properties, though external stylesheets are preferred for maintainability.</p>
+        </article>
+
+        <!-- 2. Internal CSS demonstration -->
+        <article class="internal-css-box">
+          <h3>Internal CSS (&lt;style&gt; in &lt;head&gt;)</h3>
+          <p>Styled via the <code>&lt;style&gt;</code> block inside <code>&lt;head&gt;</code>. Applies to this single HTML document.</p>
+        </article>
+
+        <!-- 3. External CSS demonstration -->
+        <article class="external-css-box">
+          <h3>External CSS (styles.css)</h3>
+          <p>Styled via <code>&lt;link rel="stylesheet" href="styles.css"&gt;</code>. Reusable, cacheable, and best practice for multi-page sites.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>2. CSS Colors &amp; Units</h2>
+      <div class="swatch-row">
+        <div class="swatch hex-swatch">Hex: <code>#0f4c81</code></div>
+        <div class="swatch rgb-swatch">RGB: <code>rgb(159, 18, 57)</code></div>
+        <div class="swatch hsl-swatch">HSL: <code>hsl(173, 80%, 30%)</code></div>
+      </div>
+
+      <div class="units-demo">
+        <p class="unit-px"><strong>px (Absolute):</strong> <code>font-size: 16px</code> &mdash; fixed pixel sizing.</p>
+        <p class="unit-rem"><strong>rem (Root-relative):</strong> <code>font-size: 1.25rem</code> &mdash; scales with root <code>&lt;html&gt;</code> font size.</p>
+        <p class="unit-em"><strong>em (Parent-relative):</strong> <code>padding: 0.8em</code> &mdash; scales relative to current element font size.</p>
+        <p class="unit-ch"><strong>ch (Measure unit):</strong> <code>max-inline-size: 55ch</code> &mdash; keeps line lengths comfortable for reading.</p>
+      </div>
+    </section>
+
+    <section class="panel typography-showcase">
+      <h2>3. Typography &amp; Text Styling</h2>
+      <p class="serif-quote">
+        &ldquo;Good typography is invisible until it is missing; clear hierarchy, generous line-height, and balanced contrast guide the reader effortlessly.&rdquo;
+      </p>
+      <p class="text-effects">
+        Demonstrating <code>font-weight: 700</code>, <code>font-style: italic</code>,
+        <span class="underlined">custom text-decoration-color</span>, and <code>line-height: 1.75</code>.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>26CSE0106 Lab 21-22 &bull; CSS3 Basics &amp; Typography</p>
+    </div>
+  </footer>
+</body>
+</html>

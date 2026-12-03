@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CUIET TechSphere 2026 | Mini Project (Lab 53-60)</title>
+  <meta name="description" content="26CSE0106 Capstone Mini Project integrating semantic HTML5, modern CSS3, Bootstrap 5.3, WCAG accessibility, form validation, and performance optimization.">
+  <meta name="author" content="deepak0544becse26-prog">
+  <meta property="og:title" content="CUIET TechSphere 2026 | Chitkara University CSE">
+  <meta property="og:description" content="Complete responsive web application built for 26CSE0106 Lab 53-60.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="../assets/media/event-hero-800.jpg" fetchpriority="high">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#mini-main">Skip to main content</a>
+
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark" aria-label="Mini Project">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="../index.html">TechSphere 2026</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#miniNav"
+          aria-controls="miniNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="miniNav">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="../index.html">All Labs</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="#hero">Overview</a></li>
+            <li class="nav-item"><a class="nav-link" href="#tracks">Tracks</a></li>
+            <li class="nav-item"><a class="nav-link" href="#schedule">Schedule</a></li>
+            <li class="nav-item"><a class="nav-link" href="#register">Register</a></li>
+          </ul>
+          <button type="button" id="theme-toggle" class="btn btn-outline-light btn-sm">High Contrast Mode</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="mini-main" tabindex="-1">
+    <!-- Hero Section (CO1-CO6 integration) -->
+    <section id="hero" class="hero-band py-5">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-12 col-lg-6">
+            <span class="badge text-bg-danger mb-2">Lab 53-60 Capstone &bull; CO1&ndash;CO6</span>
+            <h1 class="hero-title fw-bold mb-3">CUIET TechSphere &mdash; Web &amp; Open Standards Summit 2026</h1>
+            <p class="lead text-secondary mb-4">
+              A complete responsive static web application combining semantic HTML5, modern CSS3 layout &amp; motion,
+              Bootstrap 5.3 components, WCAG accessibility, Core Web Vitals optimization, and GitHub Pages deployment.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+              <a class="btn btn-primary btn-lg" href="#register">Register Now</a>
+              <a class="btn btn-outline-dark btn-lg" href="#tracks">Explore Tracks</a>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-6">
+            <figure class="m-0">
+              <picture>
+                <source
+                  type="image/jpeg"
+                  srcset="../assets/media/event-hero-400.jpg 400w, ../assets/media/event-hero-800.jpg 800w, ../assets/media/event-hero-1200.jpg 1200w"
+                  sizes="(max-width: 991px) 100vw, 45vw"
+                >
+                <img
+                  src="../assets/media/event-hero-800.png"
+                  alt="CUIET TechSphere 2026 Summit responsive hero banner"
+                  width="800"
+                  height="450"
+                  fetchpriority="high"
+                  class="img-fluid rounded-4 shadow"
+                >
+              </picture>
+              <figcaption class="small text-secondary mt-2">Turing Block, Chitkara University &bull; Session 2026&ndash;2027</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tracks Section (Bootstrap Grid + Custom CSS3 Transitions) -->
+    <section id="tracks" class="py-5 bg-white border-top border-bottom" aria-labelledby="tracks-heading">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+          <div>
+            <h2 id="tracks-heading" class="h2 fw-bold mb-1">Summit Workshop Tracks</h2>
+            <p class="text-secondary mb-0">Filter workshops by Course Outcome focus area.</p>
+          </div>
+          <div class="btn-group" role="group" aria-label="Filter workshop tracks">
+            <button type="button" class="btn btn-outline-primary active track-filter" data-filter="all">All</button>
+            <button type="button" class="btn btn-outline-primary track-filter" data-filter="html">HTML5 &amp; A11y</button>
+            <button type="button" class="btn btn-outline-primary track-filter" data-filter="css">CSS3 &amp; Bootstrap</button>
+            <button type="button" class="btn btn-outline-primary track-filter" data-filter="ops">Testing &amp; Deploy</button>
+          </div>
+        </div>
+
+        <div class="row g-4" id="tracks-grid">
+          <div class="col-12 col-md-6 col-lg-4 track-item" data-track="html">
+            <article class="card h-100 summit-card">
+              <div class="card-body d-flex flex-column">
+                <span class="badge text-bg-primary align-self-start mb-2">CO1 &amp; CO2</span>
+                <h3 class="h5 card-title fw-bold">Semantic Architecture &amp; HTTP</h3>
+                <p class="card-text text-secondary">Master client-server HTTP flows, semantic landmarks, structured media, and SEO metadata.</p>
+                <a href="../lab-01-02-client-server-http/index.html" class="mt-auto fw-semibold text-decoration-none">Review Lab 1-2 &rarr;</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-4 track-item" data-track="css">
+            <article class="card h-100 summit-card">
+              <div class="card-body d-flex flex-column">
+                <span class="badge text-bg-success align-self-start mb-2">CO4 &amp; CO5</span>
+                <h3 class="h5 card-title fw-bold">Flexbox, Media Queries &amp; Bootstrap</h3>
+                <p class="card-text text-secondary">Craft fluid multi-device layouts combining modern CSS3 and Bootstrap 5.3 grid utilities.</p>
+                <a href="../lab-37-38-bootstrap-student-portal/index.html" class="mt-auto fw-semibold text-decoration-none">Review Lab 37-38 &rarr;</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-md-12 col-lg-4 track-item" data-track="ops">
+            <article class="card h-100 summit-card">
+              <div class="card-body d-flex flex-column">
+                <span class="badge text-bg-dark align-self-start mb-2">CO6</span>
+                <h3 class="h5 card-title fw-bold">Validation, Optimization &amp; Pages</h3>
+                <p class="card-text text-secondary">Audit Core Web Vitals, verify links, validate HTML5/CSS3, and publish via GitHub Actions.</p>
+                <a href="../lab-45-48-github-pages-deployment/index.html" class="mt-auto fw-semibold text-decoration-none">Review Lab 45-48 &rarr;</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Schedule & Media Preview -->
+    <section id="schedule" class="py-5" aria-labelledby="schedule-heading">
+      <div class="container">
+        <div class="row g-4 align-items-start">
+          <div class="col-12 col-lg-7">
+            <h2 id="schedule-heading" class="h3 fw-bold mb-3">Event Schedule</h2>
+            <div class="table-responsive bg-white border rounded-3 p-3 shadow-sm">
+              <table class="table table-striped mb-0">
+                <caption>TechSphere 2026 Session Schedule</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Time</th>
+                    <th scope="col">Session</th>
+                    <th scope="col">Venue</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>09:30 AM</td>
+                    <td>Opening Keynote &amp; Web Architecture</td>
+                    <td>Turing Auditorium</td>
+                  </tr>
+                  <tr>
+                    <td>11:00 AM</td>
+                    <td>Accessible Forms &amp; WCAG Lab</td>
+                    <td>CSE Lab 2</td>
+                  </tr>
+                  <tr>
+                    <td>02:00 PM</td>
+                    <td>GitHub Pages Static Deployment Sprint</td>
+                    <td>CSE Lab 4</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-5">
+            <h2 class="h3 fw-bold mb-3">Summit Promo Media</h2>
+            <div class="bg-white border rounded-3 p-3 shadow-sm">
+              <video
+                controls
+                width="640"
+                height="360"
+                poster="../assets/media/event-poster.png"
+                preload="none"
+                class="w-100 rounded-2"
+              >
+                <source src="../assets/media/event-promo.mp4" type="video/mp4">
+                <track src="../assets/media/event-captions.vtt" kind="captions" srclang="en" label="English">
+              </video>
+              <p class="small text-secondary mt-2 mb-0">Deferred loading (`preload="none"`) with WebVTT captions.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Validated Registration Form -->
+    <section id="register" class="py-5 bg-white border-top" aria-labelledby="reg-title">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-12 col-lg-8">
+            <h2 id="reg-title" class="h3 fw-bold mb-2">Register for TechSphere 2026</h2>
+            <p class="text-secondary mb-4">All fields use HTML5 constraints with post-interaction feedback.</p>
+
+            <form id="mini-reg-form" action="#registered" method="POST" class="p-4 border rounded-4 bg-light">
+              <div class="mb-3">
+                <label for="mini-name" class="form-label fw-semibold">Full Name *</label>
+                <span id="mini-name-hint" class="d-block small text-secondary mb-1">2 to 60 characters.</span>
+                <input
+                  type="text"
+                  id="mini-name"
+                  name="name"
+                  class="form-control"
+                  autocomplete="name"
+                  required
+                  minlength="2"
+                  maxlength="60"
+                  aria-describedby="mini-name-hint"
+                  data-error="mini-name-err"
+                >
+                <div id="mini-name-err" class="error-msg">
+                  <span role="img" aria-label="Error">&#10060;</span> Enter your full name (2&ndash;60 characters).
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label for="mini-email" class="form-label fw-semibold">University Email *</label>
+                <span id="mini-email-hint" class="d-block small text-secondary mb-1">Format: name@chitkara.edu.in</span>
+                <input
+                  type="email"
+                  id="mini-email"
+                  name="email"
+                  class="form-control"
+                  autocomplete="email"
+                  autocorrect="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  required
+                  aria-describedby="mini-email-hint"
+                  data-error="mini-email-err"
+                >
+                <div id="mini-email-err" class="error-msg">
+                  <span role="img" aria-label="Error">&#10060;</span> Enter a valid university email address.
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label for="mini-track" class="form-label fw-semibold">Primary Workshop Track *</label>
+                <select id="mini-track" name="track" class="form-select" required data-error="mini-track-err">
+                  <option value="">-- Choose Track --</option>
+                  <option value="Semantic HTML5 & Accessibility">Semantic HTML5 &amp; Accessibility</option>
+                  <option value="Modern CSS3 & Bootstrap 5.3">Modern CSS3 &amp; Bootstrap 5.3</option>
+                  <option value="Performance & GitHub Pages">Performance &amp; GitHub Pages</option>
+                </select>
+                <div id="mini-track-err" class="error-msg">
+                  <span role="img" aria-label="Error">&#10060;</span> Select a workshop track.
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg">Confirm Summit Seat</button>
+              <div id="mini-reg-status" class="alert alert-success mt-3 d-none" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-dark text-white-50 py-4">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2 small">
+      <span>26CSE0106 Mini Project (Lab 53-60) &bull; Chitkara University CSE</span>
+      <span>Built by <a class="text-info text-decoration-none" href="https://github.com/deepak0544becse26-prog" target="_blank" rel="noopener noreferrer">deepak0544becse26-prog</a></span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

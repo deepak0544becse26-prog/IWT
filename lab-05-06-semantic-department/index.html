@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 5-6: Department of CSE | Semantic HTML5</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#dept-main">Skip to main content</a>
+
+  <header class="dept-header">
+    <div class="container header-bar">
+      <div>
+        <p class="eyebrow">Chitkara University Institute of Engineering &amp; Technology</p>
+        <p class="brand">Department of Computer Science &amp; Engineering</p>
+      </div>
+      <nav aria-label="Department">
+        <ul class="nav-list">
+          <li><a href="../index.html">All Labs</a></li>
+          <li><a href="#programs">Programs</a></li>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#notices">Notices</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="dept-main" class="container layout-grid" tabindex="-1">
+    <div class="primary-column">
+      <h1>Department of Computer Science &amp; Engineering</h1>
+
+      <section id="programs" aria-labelledby="programs-heading">
+        <h2 id="programs-heading">Academic Programs</h2>
+        <article class="story-card">
+          <h3>B.E. in Computer Science &amp; Engineering</h3>
+          <p>
+            A four-year undergraduate curriculum covering core computing foundations, web technologies
+            (<code>26CSE0106</code>), data structures, operating systems, and cloud architecture.
+          </p>
+        </article>
+        <article class="story-card">
+          <h3>Web &amp; Full-Stack Specialization Track</h3>
+          <p>
+            Hands-on studio sessions focused on semantic HTML5, responsive CSS3, accessibility (WCAG),
+            and modern static site deployment.
+          </p>
+        </article>
+      </section>
+
+      <section id="research" aria-labelledby="research-heading">
+        <h2 id="research-heading">Departmental Highlights</h2>
+        <article class="story-card">
+          <h3>Web Standards &amp; Accessibility Lab</h3>
+          <p>
+            Students validate markup against W3C standards, inspect HTTP payloads with browser developer tools,
+            and measure Core Web Vitals before releasing projects.
+          </p>
+        </article>
+      </section>
+    </div>
+
+    <aside id="notices" class="sidebar" aria-labelledby="aside-heading">
+      <h2 id="aside-heading">Department Notices</h2>
+      <article class="notice-item">
+        <h3>Lab Plan Schedule</h3>
+        <p>Weekly practicals cover CO1 through CO6 across 60 lab hours in Semester 1 (2026&ndash;2027).</p>
+      </article>
+      <article class="notice-item">
+        <h3>Course Coordinator</h3>
+        <p>Dr. Chetna Sharma &bull; Course Code: 26CSE0106 (4 Credits).</p>
+      </article>
+      <article class="notice-item">
+        <h3>Quick Resource</h3>
+        <p><a href="https://validator.w3.org" target="_blank" rel="noopener noreferrer">W3C Markup Validator</a></p>
+      </article>
+    </aside>
+  </main>
+
+  <footer class="dept-footer">
+    <div class="container">
+      <p>Chitkara University &bull; Department of CSE &bull; Semantic HTML5 Practical (Lab 5-6)</p>
+    </div>
+  </footer>
+</body>
+</html>

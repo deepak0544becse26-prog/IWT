@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 31-32: CSS Pseudo-Classes &amp; Pseudo-Elements | IWT</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html">&larr; All IWT Practicals</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>CSS Pseudo-Classes &amp; Pseudo-Elements Showcase</h1>
+    <p class="lead">
+      <strong>Lab 31-32 (CO4):</strong> Inserts decorative and functional markers via <code>::before</code> and
+      <code>::after</code> without changing HTML, paired with structural and interactive pseudo-classes.
+    </p>
+
+    <section class="panel" aria-labelledby="steps-heading">
+      <h2 id="steps-heading">1. Automatic Step Numbering via CSS Counters (<code>::before</code>)</h2>
+      <ol class="step-cards">
+        <li>
+          <h3>Write Clean Semantic HTML</h3>
+          <p>Keep markup free of manual badge numbers; let CSS handle presentation.</p>
+        </li>
+        <li>
+          <h3>Generate Functional Badges</h3>
+          <p><code>counter-increment: step</code> and <code>content: "Step " counter(step)</code> style each item automatically.</p>
+        </li>
+        <li>
+          <h3>Maintain Accessible Contrast</h3>
+          <p>Important labels remain readable, while decorative flourishes stay unobtrusive.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="panel" aria-labelledby="links-heading">
+      <h2 id="links-heading">2. Functional External Link Indicators (<code>::after</code>) &amp; Quote Marks</h2>
+      <p class="editorial-copy">
+        Select any text in this paragraph to see <code>::selection</code> styling, and notice the drop-cap
+        <code>::first-letter</code> effect. Reference links automatically append an external-link arrow via
+        <code>a[target="_blank"]::after</code>:
+        <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-elements" target="_blank" rel="noopener noreferrer">
+          MDN Pseudo-Elements Guide
+        </a>.
+      </p>
+
+      <blockquote class="fancy-quote" cite="https://www.w3.org/TR/selectors-4/">
+        CSS pseudo-elements create abstractions about the document tree beyond those specified by the document language.
+      </blockquote>
+    </section>
+
+    <section class="panel" aria-labelledby="interactive-heading">
+      <h2 id="interactive-heading">3. Interactive Pseudo-Classes (<code>:checked</code>, <code>:has()</code>, <code>:nth-child()</code>)</h2>
+      <div class="task-list">
+        <div class="task-row">
+          <input type="checkbox" id="task-1" checked>
+          <label for="task-1">Demonstrated <code>::before</code> and <code>::after</code> content generation</label>
+        </div>
+        <div class="task-row">
+          <input type="checkbox" id="task-2">
+          <label for="task-2">Tested <code>:hover</code>, <code>:focus-visible</code>, and <code>:active</code> states</label>
+        </div>
+        <div class="task-row">
+          <input type="checkbox" id="task-3">
+          <label for="task-3">Verified <code>:has(:checked)</code> row highlighting without JavaScript</label>
+        </div>
+      </div>
+
+      <table class="zebra-table">
+        <caption>Zebra Striping via <code>tbody tr:nth-child(even)</code></caption>
+        <thead>
+          <tr>
+            <th scope="col">Selector</th>
+            <th scope="col">Type</th>
+            <th scope="col">Effect</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>:hover</code></td>
+            <td>Pseudo-class</td>
+            <td>Styles an element while pointer hovers over it.</td>
+          </tr>
+          <tr>
+            <td><code>:nth-child(even)</code></td>
+            <td>Pseudo-class</td>
+            <td>Stripes even table rows for readability.</td>
+          </tr>
+          <tr>
+            <td><code>::before / ::after</code></td>
+            <td>Pseudo-element</td>
+            <td>Inserts generated content before or after an element&rsquo;s children.</td>
+          </tr>
+          <tr>
+            <td><code>::first-letter</code></td>
+            <td>Pseudo-element</td>
+            <td>Styles the initial letter of a block paragraph.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>26CSE0106 Lab 31-32 &bull; Pseudo-Classes &amp; Pseudo-Elements</p>
+    </div>
+  </footer>
+</body>
+</html>

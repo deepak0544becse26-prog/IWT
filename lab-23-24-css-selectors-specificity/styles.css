@@ -1,0 +1,121 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.65;
+  color: #0f172a;
+  background: #f8fafc;
+}
+
+.container {
+  inline-size: min(100% - 2rem, 60rem);
+  margin-inline: auto;
+}
+
+.site-header {
+  background: #ffffff;
+  border-block-end: 1px solid #cbd5e1;
+  padding-block: 0.9rem;
+}
+
+.site-header a {
+  color: #0f4c81;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+main {
+  padding-block: 2rem;
+}
+
+.lead {
+  color: #475569;
+}
+
+/* Class selector (0,1,0) */
+.profile-card {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 1.4rem;
+  margin-block-end: 1.5rem;
+}
+
+/* Combined multi-class selector (0,2,0) */
+.profile-card.highlight {
+  background: #f0f9ff;
+}
+
+/* Attribute selector (0,1,0) */
+section[data-status="verified"] {
+  border-inline-start: 6px solid #0284c7;
+}
+
+/* ID selector (1,0,0) */
+#profile-summary h2 {
+  color: #0c4a6e;
+  margin-block-start: 0;
+}
+
+/* Adjacent sibling combinator (0,0,2) */
+h2 + p {
+  font-weight: 600;
+  color: #1e3a8a;
+}
+
+/* Attribute prefix selector */
+a[href^="https"] {
+  color: #9f1239;
+  font-weight: 700;
+}
+
+/* Direct child combinator */
+.spec-list > li {
+  padding: 0.6rem 0.85rem;
+  margin-block: 0.45rem;
+  border-radius: 6px;
+  background: #f1f5f9;
+  color: #334155;
+}
+
+/* Specificity demonstration: ID overrides class regardless of order */
+#spec-id {
+  background: #dcfce7;
+  color: #14532d;
+  font-weight: 700;
+}
+
+.spec-list > .spec-class {
+  background: #fef3c7;
+  color: #78350f;
+}
+
+/* Inheritance demo */
+.inheritance-box {
+  color: #312e81;
+  border: 2px dashed #4338ca;
+}
+
+.non-inherited-child {
+  border: inherit;
+  padding: 0.9rem;
+  border-radius: 8px;
+  background: #eef2ff;
+}
+
+.site-footer {
+  border-block-start: 1px solid #cbd5e1;
+  padding-block: 1.25rem;
+  color: #475569;
+  font-size: 0.9rem;
+}
+
+:focus-visible {
+  outline: 3px solid #0284c7;
+  outline-offset: 2px;
+}

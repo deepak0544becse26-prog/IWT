@@ -1,0 +1,73 @@
+.header-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.badge {
+  background: #dcfce7;
+  color: #166534;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.panel {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-block-end: 1.5rem;
+}
+
+.metrics-grid,
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.25rem;
+}
+
+.metric-card {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+.metric-card h3 {
+  margin-block: 0 0.4rem;
+  color: #0f4c81;
+}
+
+figure {
+  margin: 0;
+}
+
+figure img,
+figure video {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  border-radius: 10px;
+}
+
+figcaption {
+  margin-block-start: 0.5rem;
+  color: #475569;
+  font-size: 0.9rem;
+}
+
+.site-footer {
+  border-block-start: 1px solid #cbd5e1;
+  padding-block: 1.25rem;
+  color: #475569;
+  font-size: 0.9rem;
+}
+
+:focus-visible {
+  outline: 3px solid #0284c7;
+  outline-offset: 2px;
+}

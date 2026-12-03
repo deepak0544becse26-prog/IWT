@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 11-12: Student Registration Portal | HTML5 Forms</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; color: #0f172a; background: #f8fafc; }
+    .container { inline-size: min(100% - 2rem, 48rem); margin-inline: auto; }
+    header { background: #ffffff; border-block-end: 1px solid #cbd5e1; padding-block: 0.9rem; }
+    header a { color: #0f4c81; font-weight: 600; text-decoration: none; }
+    main { padding-block: 2rem; }
+    form { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 1.5rem; }
+    .field { display: flex; flex-direction: column; gap: 0.3rem; margin-block-end: 1.25rem; }
+    label { font-weight: 600; }
+    input[type="text"], input[type="email"], input[type="password"], select, textarea {
+      font: inherit;
+      font-size: max(1rem, 1em);
+      padding: 0.65rem 0.75rem;
+      min-block-size: 48px;
+      border: 1px solid #767676;
+      border-radius: 8px;
+      background: #ffffff;
+    }
+    textarea { min-block-size: 6rem; resize: vertical; }
+    fieldset { border: 1px solid #cbd5e1; border-radius: 8px; padding: 1rem; margin-block-end: 1.25rem; }
+    legend { font-weight: 600; padding-inline: 0.4rem; }
+    .choice-row { display: flex; align-items: center; gap: 0.5rem; margin-block: 0.35rem; }
+    .choice-row label { font-weight: 400; }
+    .choice-row input { inline-size: 1.15rem; block-size: 1.15rem; accent-color: #0f4c81; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-block-start: 1rem; }
+    button { font: inherit; font-weight: 600; padding: 0.7rem 1.25rem; min-block-size: 48px; border-radius: 8px; cursor: pointer; border: 1px solid transparent; }
+    button[type="submit"] { background: #0f4c81; color: #ffffff; }
+    button[type="reset"] { background: #f1f5f9; color: #0f172a; border-color: #cbd5e1; }
+    .status-banner { margin-block-start: 1rem; padding: 0.85rem 1rem; border-radius: 8px; background: #ecfdf5; border: 1px solid #10b981; color: #065f46; display: none; }
+    .status-banner.is-visible { display: block; }
+    :focus-visible { outline: 3px solid #0284c7; outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a href="../index.html">&larr; All IWT Practicals</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>College Online Student Registration Portal</h1>
+    <p>
+      <strong>Lab 11-12 (CO2):</strong> HTML5 registration form with text fields, password field, radio buttons,
+      checkboxes, dropdown list, textarea, and action buttons.
+    </p>
+
+    <form id="registration-form" action="#submitted" method="POST" aria-labelledby="form-heading">
+      <h2 id="form-heading">Student Enrollment Details</h2>
+
+      <div class="field">
+        <label for="student-name">Full Name</label>
+        <input type="text" id="student-name" name="student_name" autocomplete="name" placeholder="e.g., Deepak Rawat">
+      </div>
+
+      <div class="field">
+        <label for="student-email">University Email</label>
+        <input type="email" id="student-email" name="student_email" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="e.g., deepak0544.becse26@chitkara.edu.in">
+      </div>
+
+      <div class="field">
+        <label for="portal-password">Create Portal Password</label>
+        <input type="password" id="portal-password" name="portal_password" autocomplete="new-password">
+      </div>
+
+      <fieldset>
+        <legend>Programme Mode (Radio Buttons)</legend>
+        <div class="choice-row">
+          <input type="radio" id="mode-regular" name="study_mode" value="regular" checked>
+          <label for="mode-regular">Full-Time Regular (On Campus)</label>
+        </div>
+        <div class="choice-row">
+          <input type="radio" id="mode-honours" name="study_mode" value="honours">
+          <label for="mode-honours">B.E. CSE (Honours Track)</label>
+        </div>
+        <div class="choice-row">
+          <input type="radio" id="mode-lateral" name="study_mode" value="lateral">
+          <label for="mode-lateral">Lateral Entry</label>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label for="department">Select Department / Branch</label>
+        <select id="department" name="department">
+          <option value="">-- Choose a department --</option>
+          <option value="cse">Computer Science &amp; Engineering (CSE)</option>
+          <option value="ai">CSE &mdash; Artificial Intelligence</option>
+          <option value="ece">Electronics &amp; Communication Engineering</option>
+          <option value="me">Mechanical Engineering</option>
+        </select>
+      </div>
+
+      <fieldset>
+        <legend>Elective Interests (Checkboxes)</legend>
+        <div class="choice-row">
+          <input type="checkbox" id="int-web" name="interests" value="web">
+          <label for="int-web">Web Technologies (26CSE0106)</label>
+        </div>
+        <div class="choice-row">
+          <input type="checkbox" id="int-cloud" name="interests" value="cloud">
+          <label for="int-cloud">Cloud &amp; DevOps</label>
+        </div>
+        <div class="choice-row">
+          <input type="checkbox" id="int-uiux" name="interests" value="uiux">
+          <label for="int-uiux">UI/UX &amp; Accessibility</label>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label for="address">Permanent Address</label>
+        <textarea id="address" name="address" rows="3" autocomplete="street-address" placeholder="Enter your street, city, and state"></textarea>
+      </div>
+
+      <div class="actions">
+        <button type="submit">Register Student</button>
+        <button type="reset">Clear Form</button>
+      </div>
+
+      <div id="form-feedback" class="status-banner" role="status" aria-live="polite"></div>
+    </form>
+  </main>
+
+  <script>
+    const form = document.getElementById('registration-form');
+    const feedback = document.getElementById('form-feedback');
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const name = (data.get('student_name') || 'Student').toString().trim() || 'Student';
+      const dept = (data.get('department') || 'unspecified department').toString();
+      feedback.textContent = `Registration preview captured for ${name} (${dept}).`;
+      feedback.classList.add('is-visible');
+    });
+
+    form.addEventListener('reset', () => {
+      feedback.textContent = '';
+      feedback.classList.remove('is-visible');
+    });
+  </script>
+</body>
+</html>

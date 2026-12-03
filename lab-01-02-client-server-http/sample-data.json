@@ -1,0 +1,7 @@
+{
+  "course": "26CSE0106 - Introduction to Web Technologies",
+  "lab": "Lab 1-2: Client-Server Architecture & HTTP",
+  "university": "Chitkara University",
+  "protocol": "HTTP/1.1 or HTTP/2",
+  "message": "Success! Inspect this JSON response inside DevTools -> Network -> Response."
+}

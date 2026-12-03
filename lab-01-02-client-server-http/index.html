@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 1-2: Client-Server Architecture &amp; HTTP Inspector | IWT</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="back-link" href="../index.html">&larr; All IWT Practicals</a>
+      <span class="badge">Lab 1-2 &bull; CO1</span>
+    </div>
+  </header>
+
+  <main id="main-content" class="container" tabindex="-1">
+    <h1>Client-Server Architecture &amp; HTTP Request/Response Lab</h1>
+    <p class="lead">
+      Understand how web browsers (clients) communicate with web servers over HTTP/HTTPS, and trigger live
+      <code>fetch()</code> requests you can inspect in Browser Developer Tools (<strong>Network</strong> tab).
+    </p>
+
+    <section class="card" aria-labelledby="arch-heading">
+      <h2 id="arch-heading">1. Client-Server Request/Response Flow</h2>
+      <div class="flow-grid" role="list" aria-label="HTTP communication steps">
+        <article class="flow-step" role="listitem">
+          <h3>Step 1: DNS Resolution</h3>
+          <p>The client resolves a domain name (e.g., <code>example.com</code>) into an IP address using DNS.</p>
+        </article>
+        <article class="flow-step" role="listitem">
+          <h3>Step 2: TCP / TLS Handshake</h3>
+          <p>The browser opens a TCP connection (and TLS session for HTTPS) to the server port (80 or 443).</p>
+        </article>
+        <article class="flow-step" role="listitem">
+          <h3>Step 3: HTTP Request</h3>
+          <p>Client sends method (<code>GET</code>, <code>POST</code>), path, protocol version, headers, and optional body.</p>
+        </article>
+        <article class="flow-step" role="listitem">
+          <h3>Step 4: HTTP Response</h3>
+          <p>Server returns a status code (<code>200 OK</code>, <code>404 Not Found</code>), response headers, and payload.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="inspector-heading">
+      <h2 id="inspector-heading">2. Live HTTP Request Inspector (DevTools Demo)</h2>
+      <p>
+        Open your browser's Developer Tools (<kbd>F12</kbd> or <kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>I</kbd>), switch to
+        the <strong>Network</strong> tab, and click a button below to observe the live request headers, status, and body.
+      </p>
+      <div class="btn-row">
+        <button type="button" id="btn-get-sample" class="btn btn-primary">Send GET (200 OK)</button>
+        <button type="button" id="btn-get-missing" class="btn btn-secondary">Send GET (404 Not Found)</button>
+        <button type="button" id="btn-show-headers" class="btn btn-secondary">Inspect Request Summary</button>
+      </div>
+
+      <div class="inspector-output" aria-live="polite" id="http-status" role="status">
+        Ready. Click a button above to trigger an HTTP request.
+      </div>
+
+      <figure>
+        <figcaption id="payload-caption">Captured Response Details:</figcaption>
+        <pre role="region" aria-labelledby="payload-caption" tabindex="0"><code id="http-payload">{
+  "hint": "Click 'Send GET (200 OK)' to fetch ./sample-data.json and inspect its HTTP status and headers."
+}</code></pre>
+      </figure>
+    </section>
+
+    <section class="card" aria-labelledby="methods-heading">
+      <h2 id="methods-heading">3. Common HTTP Methods &amp; Status Codes</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>HTTP Methods and Status Code Families</caption>
+          <thead>
+            <tr>
+              <th scope="col">Category</th>
+              <th scope="col">Token / Code</th>
+              <th scope="col">Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Method</th>
+              <td><code>GET</code></td>
+              <td>Retrieve a resource without modifying server state (safe &amp; idempotent).</td>
+            </tr>
+            <tr>
+              <th scope="row">Method</th>
+              <td><code>POST</code></td>
+              <td>Submit form data or create a new resource on the server.</td>
+            </tr>
+            <tr>
+              <th scope="row">Method</th>
+              <td><code>PUT / DELETE</code></td>
+              <td>Replace an existing resource or remove a resource from the server.</td>
+            </tr>
+            <tr>
+              <th scope="row">Status</th>
+              <td><code>200 OK</code></td>
+              <td>Request succeeded and response body contains the requested representation.</td>
+            </tr>
+            <tr>
+              <th scope="row">Status</th>
+              <td><code>304 Not Modified</code></td>
+              <td>Cached copy in browser is still fresh (conditional GET).</td>
+            </tr>
+            <tr>
+              <th scope="row">Status</th>
+              <td><code>404 Not Found</code></td>
+              <td>Requested resource path does not exist on the server.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>26CSE0106 Introduction to Web Technologies &bull; Chitkara University &bull; Lab 1-2</p>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

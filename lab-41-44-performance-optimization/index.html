@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 41-44: Performance &amp; Cross-Browser Optimized Event Page | IWT</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="../assets/media/event-hero-800.jpg" fetchpriority="high">
+  <style>
+    /* Critical above-the-fold CSS inlined to minimize render-blocking requests */
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; color: #0f172a; background: #f8fafc; }
+    .container { inline-size: min(100% - 2rem, 64rem); margin-inline: auto; }
+    .site-header { background: #ffffff; border-block-end: 1px solid #cbd5e1; padding-block: 0.9rem; }
+    .site-header a { color: #0f4c81; font-weight: 700; text-decoration: none; }
+    .hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; align-items: center; padding-block: 2rem; }
+    .hero img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 16 / 9; border-radius: 12px; }
+  </style>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-row">
+      <a href="../index.html">&larr; All IWT Practicals</a>
+      <span class="badge">Lab 41-44 &bull; CO6 Performance</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <h1 id="hero-title">Chitkara TechFest 2026 &mdash; Performance-Optimized Event Page</h1>
+        <p>
+          <strong>Lab 41-44 (CO6):</strong> Eliminates layout shifts (CLS = 0) with explicit <code>width</code>/<code>height</code>
+          and <code>aspect-ratio</code>, prioritizes the Largest Contentful Paint (LCP) hero image with
+          <code>fetchpriority="high"</code>, serves responsive <code>srcset</code> sizes, and defers offscreen media.
+        </p>
+      </div>
+
+      <!-- LCP Hero image: eager loading + fetchpriority="high" + responsive srcset/sizes -->
+      <picture>
+        <source
+          type="image/jpeg"
+          srcset="../assets/media/event-hero-400.jpg 400w, ../assets/media/event-hero-800.jpg 800w, ../assets/media/event-hero-1200.jpg 1200w"
+          sizes="(max-width: 640px) 100vw, 50vw"
+        >
+        <img
+          src="../assets/media/event-hero-800.png"
+          srcset="../assets/media/event-hero-400.png 400w, ../assets/media/event-hero-800.png 800w, ../assets/media/event-hero-1200.png 1200w"
+          sizes="(max-width: 640px) 100vw, 50vw"
+          alt="Chitkara TechFest 2026 responsive hero banner"
+          width="800"
+          height="450"
+          fetchpriority="high"
+          decoding="async"
+        >
+      </picture>
+    </section>
+
+    <section class="panel" aria-labelledby="opt-heading">
+      <h2 id="opt-heading">Applied Optimizations &amp; Cross-Browser Fixes</h2>
+      <div class="metrics-grid">
+        <article class="metric-card">
+          <h3>LCP Optimization</h3>
+          <p>Preloaded hero image with <code>fetchpriority="high"</code>; avoided <code>loading="lazy"</code> above the fold.</p>
+        </article>
+        <article class="metric-card">
+          <h3>Zero CLS</h3>
+          <p>Reserved exact box geometry with HTML <code>width</code>/<code>height</code> attributes and CSS <code>aspect-ratio</code>.</p>
+        </article>
+        <article class="metric-card">
+          <h3>Deferred Media</h3>
+          <p>Below-the-fold gallery images use <code>loading="lazy"</code> and video uses <code>preload="none"</code> + lightweight poster.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="below-fold-media">
+      <h2 id="below-fold-media">Below-the-Fold Lazy-Loaded Media</h2>
+      <div class="media-grid">
+        <figure>
+          <img
+            src="../assets/media/campus-lab-600.png"
+            alt="CSE Web Optimization Lab workshop preview"
+            width="600"
+            height="400"
+            loading="lazy"
+            decoding="async"
+            fetchpriority="low"
+          >
+          <figcaption>Workshop Venue (lazy-loaded + low fetch priority)</figcaption>
+        </figure>
+
+        <figure>
+          <video
+            controls
+            width="640"
+            height="360"
+            poster="../assets/media/event-poster.png"
+            preload="none"
+          >
+            <source src="../assets/media/event-promo.mp4" type="video/mp4">
+            <track src="../assets/media/event-captions.vtt" kind="captions" srclang="en" label="English">
+          </video>
+          <figcaption>Event Promo Video (<code>preload="none"</code> defers video bytes until play)</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>26CSE0106 Lab 41-44 &bull; Cross-Browser Testing &amp; Web Performance Optimization</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 49-52: Website Maintenance &amp; Link Audit | CO6</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; color: #0f172a; background: #f8fafc; }
+    .container { inline-size: min(100% - 2rem, 60rem); margin-inline: auto; }
+    header { background: #ffffff; border-block-end: 1px solid #cbd5e1; padding-block: 0.9rem; }
+    header a { color: #0f4c81; font-weight: 700; text-decoration: none; }
+    main { padding-block: 2rem; }
+    section { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 1.5rem; margin-block-end: 1.5rem; }
+    .table-wrap { overflow-x: auto; }
+    table { inline-size: 100%; border-collapse: collapse; margin-block-start: 0.75rem; }
+    caption { text-align: start; font-weight: 700; color: #475569; margin-block-end: 0.5rem; }
+    th, td { border: 1px solid #cbd5e1; padding: 0.65rem 0.75rem; text-align: start; }
+    thead th { background: #f1f5f9; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    footer { border-block-start: 1px solid #cbd5e1; padding-block: 1.25rem; color: #475569; font-size: 0.9rem; }
+    :focus-visible { outline: 3px solid #0284c7; outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a href="../index.html">&larr; All IWT Practicals</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Deployed Website Maintenance &amp; Quality Audit</h1>
+    <p>
+      <strong>Lab 49-52 (CO6):</strong> Periodic content updates, automated broken-link checking, HTML5 &amp; CSS3
+      validation, accessibility checks, and responsive verification across mobile, tablet, and desktop viewports.
+    </p>
+
+    <section aria-labelledby="checklist-title">
+      <h2 id="checklist-title">Maintenance Audit Matrix</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>Site-Wide Verification Checklist (26CSE0106 Repository)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Check Area</th>
+              <th scope="col">Verification Method</th>
+              <th scope="col">Verified Outcome</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Broken Links &amp; Assets</th>
+              <td>Automated Python crawler (<code>scripts/verify_repo.py</code>) across all HTML pages</td>
+              <td>Every local <code>href</code>, <code>src</code>, and fragment anchor resolves cleanly (excluding intentional <code>buggy.html</code>).</td>
+            </tr>
+            <tr>
+              <th scope="row">HTML5 &amp; Accessibility</th>
+              <td>Doctype, <code>lang</code>, unique <code>&lt;title&gt;</code>, single <code>&lt;h1&gt;</code>, <code>alt</code> text, form labels</td>
+              <td>Zero missing alt texts, zero unlabeled controls, semantic landmarks present on all pages.</td>
+            </tr>
+            <tr>
+              <th scope="row">CSS &amp; Responsiveness</th>
+              <td>Viewport meta, fluid <code>clamp()</code>, dynamic <code>dvh</code>, <code>minmax()</code> grids</td>
+              <td>No horizontal overflow at 375px (mobile), 768px (tablet), or 1280px (desktop).</td>
+            </tr>
+            <tr>
+              <th scope="row">Content Freshness</th>
+              <td>Course metadata updated for Session 2026&ndash;2027, Batch 1st/2026</td>
+              <td>All lab indices and syllabus references match the 26CSE0106 Lab Plan.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="script-title">
+      <h2 id="script-title">Automated Verification Command</h2>
+      <p>Run the repository maintenance script locally after any content or stylesheet update:</p>
+      <figure>
+        <figcaption id="verify-cmd-cap">Execute site-wide link and HTML5 accessibility audit:</figcaption>
+        <pre role="region" aria-labelledby="verify-cmd-cap" tabindex="0"><code>python3 scripts/verify_repo.py</code></pre>
+      </figure>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>26CSE0106 Lab 49-52 &bull; Website Maintenance &amp; Verification</p>
+    </div>
+  </footer>
+</body>
+</html>

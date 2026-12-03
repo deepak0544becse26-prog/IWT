@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 35-36: Bootstrap 5.3 Grid &amp; Utilities | IWT</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+</head>
+<body class="bg-light text-dark">
+  <header class="bg-white border-bottom py-3">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <a class="fw-bold text-decoration-none" href="../index.html">&larr; All IWT Practicals</a>
+      <span class="badge text-bg-primary rounded-pill px-3 py-2">Lab 35-36 &bull; Bootstrap 5.3</span>
+    </div>
+  </header>
+
+  <main class="container py-4">
+    <section class="p-4 p-md-5 mb-4 bg-dark text-white rounded-4 shadow-sm">
+      <h1 class="display-6 fw-bold">Bootstrap 5.3 Grid System &amp; Utility Classes</h1>
+      <p class="lead text-white-50 mb-0">
+        <strong>Lab 35-36 (CO5):</strong> Demonstrates responsive 12-column grid breakpoints
+        (<code>col-12</code>, <code>col-md-6</code>, <code>col-lg-4</code>), gutters (<code>g-4</code>), and spacing,
+        flex, typography, and color utilities.
+      </p>
+    </section>
+
+    <section class="mb-5" aria-labelledby="grid-demo-heading">
+      <h2 id="grid-demo-heading" class="h4 fw-bold mb-3">1. Responsive 3-Column Feature Grid</h2>
+      <div class="row g-4">
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body p-4">
+              <span class="badge text-bg-info mb-2">Mobile First</span>
+              <h3 class="h5 card-title fw-bold">12-Column Grid</h3>
+              <p class="card-text text-secondary mb-0">
+                Stacks to 1 column on phones (<code>col-12</code>), 2 columns on tablets (<code>col-md-6</code>), and 3
+                columns on desktops (<code>col-lg-4</code>).
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body p-4">
+              <span class="badge text-bg-success mb-2">Spacing</span>
+              <h3 class="h5 card-title fw-bold">Margin &amp; Padding Utilities</h3>
+              <p class="card-text text-secondary mb-0">
+                Uses <code>p-4</code>, <code>py-4</code>, <code>mb-3</code>, and <code>g-4</code> gutters for consistent
+                rhythm without writing custom CSS rules.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-12 col-lg-4">
+          <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body p-4">
+              <span class="badge text-bg-warning mb-2">Flex Utilities</span>
+              <h3 class="h5 card-title fw-bold">Alignment &amp; Display</h3>
+              <p class="card-text text-secondary mb-0">
+                Combines <code>d-flex</code>, <code>justify-content-between</code>, and <code>align-items-center</code>
+                for responsive toolbars and headers.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-4" aria-labelledby="asymmetric-heading">
+      <h2 id="asymmetric-heading" class="h4 fw-bold mb-3">2. Asymmetric Content + Sidebar Layout (8 + 4 Columns)</h2>
+      <div class="row g-4">
+        <article class="col-12 col-lg-8">
+          <div class="bg-white border rounded-3 p-4 h-100">
+            <h3 class="h5 fw-bold">Main Content Column (<code>col-lg-8</code>)</h3>
+            <p class="mb-2">
+              In Bootstrap&rsquo;s 12-column system, pairing <code>col-lg-8</code> with <code>col-lg-4</code> creates a
+              two-thirds / one-third desktop split that stacks automatically on smaller screens.
+            </p>
+            <div class="row g-2 text-center mt-3">
+              <div class="col-6 col-sm-3"><div class="p-2 bg-primary-subtle rounded fw-semibold">col-3</div></div>
+              <div class="col-6 col-sm-3"><div class="p-2 bg-primary-subtle rounded fw-semibold">col-3</div></div>
+              <div class="col-6 col-sm-3"><div class="p-2 bg-primary-subtle rounded fw-semibold">col-3</div></div>
+              <div class="col-6 col-sm-3"><div class="p-2 bg-primary-subtle rounded fw-semibold">col-3</div></div>
+            </div>
+          </div>
+        </article>
+
+        <aside class="col-12 col-lg-4">
+          <div class="bg-white border rounded-3 p-4 h-100">
+            <h3 class="h5 fw-bold">Sidebar (<code>col-lg-4</code>)</h3>
+            <ul class="list-unstyled mb-0 d-grid gap-2">
+              <li class="p-2 bg-light rounded border"><code>.container</code> &mdash; Centered wrapper</li>
+              <li class="p-2 bg-light rounded border"><code>.row.g-4</code> &mdash; Gutter spacing</li>
+              <li class="p-2 bg-light rounded border"><code>.shadow-sm</code> &mdash; Subtle elevation</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-white border-top py-3 mt-4">
+    <div class="container text-secondary small">
+      26CSE0106 Lab 35-36 &bull; Bootstrap 5.3 Grid System &amp; Utility Classes
+    </div>
+  </footer>
+</body>
+</html>

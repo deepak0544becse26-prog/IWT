@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 23-24: CSS Selectors, Specificity &amp; Inheritance | IWT</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html">&larr; All IWT Practicals</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Student Profile &mdash; Selectors, Specificity &amp; Inheritance</h1>
+    <p class="lead">
+      <strong>Lab 23-24 (CO4):</strong> Demonstrates element, class, ID, attribute, and combinator selectors alongside
+      specificity weights and CSS property inheritance.
+    </p>
+
+    <section id="profile-summary" class="profile-card highlight" data-status="verified">
+      <h2>Deepak &bull; B.E. CSE (2026&ndash;2030)</h2>
+      <p>
+        This paragraph follows an <code>h2</code>, so the adjacent sibling combinator (<code>h2 + p</code>) applies
+        accent styling automatically.
+      </p>
+      <p>
+        University Handle: <a href="https://github.com/deepak0544becse26-prog" target="_blank" rel="noopener noreferrer">deepak0544becse26-prog</a>
+        (matched by attribute selector <code>a[href^="https"]</code>).
+      </p>
+    </section>
+
+    <section class="profile-card">
+      <h2>Specificity Battle Demo</h2>
+      <p>Notice how higher-specificity selectors override lower ones regardless of source order:</p>
+      <ul class="spec-list">
+        <li>Element selector <code>li</code> &rarr; specificity <code>(0, 0, 1)</code></li>
+        <li class="spec-class">Class selector <code>.spec-class</code> &rarr; specificity <code>(0, 1, 0)</code></li>
+        <li id="spec-id" class="spec-class">ID + Class selector <code>#spec-id</code> &rarr; specificity <code>(1, 0, 0)</code> wins over <code>.spec-class</code></li>
+      </ul>
+    </section>
+
+    <section class="profile-card inheritance-box">
+      <h2>CSS Inheritance Demo</h2>
+      <p>
+        Typography properties like <code>color</code> and <code>font-family</code> inherit naturally from
+        <code>.inheritance-box</code> to child paragraphs.
+      </p>
+      <div class="non-inherited-child">
+        <p>
+          Box properties like <code>border</code> do <em>not</em> inherit automatically, unless explicitly set to
+          <code>border: inherit</code> (applied to this child box).
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>26CSE0106 Lab 23-24 &bull; Selectors, Specificity &amp; Inheritance</p>
+    </div>
+  </footer>
+</body>
+</html>

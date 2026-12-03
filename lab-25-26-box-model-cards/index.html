@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 25-26: CSS Box Model &amp; Card Layout | IWT</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html">&larr; All IWT Practicals</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Product &amp; Service Cards &mdash; CSS Box Model</h1>
+    <p class="lead">
+      <strong>Lab 25-26 (CO4):</strong> Demonstrates margins, padding, borders, backgrounds, width, height, and
+      <code>box-sizing: border-box</code> vs. <code>box-sizing: content-box</code>.
+    </p>
+
+    <section aria-labelledby="cards-heading">
+      <h2 id="cards-heading">Campus Tech Services (border-box cards)</h2>
+      <div class="cards-row">
+        <article class="service-card card-web">
+          <span class="badge">Recommended</span>
+          <h3>Static Site Hosting Setup</h3>
+          <p class="price">&#8377;0 <small>/ student account</small></p>
+          <p>Custom GitHub Pages setup with HTTPS, semantic HTML5 validation, and asset optimization.</p>
+          <a class="card-cta" href="../lab-45-48-github-pages-deployment/index.html">View Deployment Lab</a>
+        </article>
+
+        <article class="service-card card-audit">
+          <span class="badge">CO3 &amp; CO6</span>
+          <h3>UI/UX &amp; Accessibility Audit</h3>
+          <p class="price">WCAG 2.1 <small>AA baseline</small></p>
+          <p>Keyboard navigation check, contrast verification, form error states, and landmark audit.</p>
+          <a class="card-cta" href="../lab-19-20-accessible-portal/index.html">View Accessibility Lab</a>
+        </article>
+
+        <article class="service-card card-perf">
+          <span class="badge">CO6</span>
+          <h3>Core Web Vitals Tuning</h3>
+          <p class="price">LCP &bull; CLS <small>optimized</small></p>
+          <p>Responsive <code>&lt;picture&gt;</code> images, explicit dimensions, and critical path cleanup.</p>
+          <a class="card-cta" href="../lab-41-44-performance-optimization/index.html">View Performance Lab</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="comparison-panel" aria-labelledby="box-sizing-heading">
+      <h2 id="box-sizing-heading">Box-Sizing Comparison (Both Set to <code>width: 300px</code>, <code>padding: 24px</code>, <code>border: 6px</code>)</h2>
+      <div class="compare-wrap">
+        <div class="box-demo content-box-demo">
+          <strong>content-box (default)</strong>
+          <span>Total rendered width = 300 + 48 + 12 = <strong>360px</strong></span>
+        </div>
+        <div class="box-demo border-box-demo">
+          <strong>border-box (modern standard)</strong>
+          <span>Total rendered width = exactly <strong>300px</strong> (padding &amp; border stay inside)</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>26CSE0106 Lab 25-26 &bull; CSS Box Model &amp; Card Layout</p>
+    </div>
+  </footer>
+</body>
+</html>

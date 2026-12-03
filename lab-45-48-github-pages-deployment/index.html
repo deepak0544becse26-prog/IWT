@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 45-48: GitHub Pages Static Deployment | CO6</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; color: #0f172a; background: #f8fafc; }
+    .container { inline-size: min(100% - 2rem, 58rem); margin-inline: auto; }
+    header { background: #ffffff; border-block-end: 1px solid #cbd5e1; padding-block: 0.9rem; }
+    header a { color: #0f4c81; font-weight: 700; text-decoration: none; }
+    main { padding-block: 2rem; }
+    section { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 1.5rem; margin-block-end: 1.5rem; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    footer { border-block-start: 1px solid #cbd5e1; padding-block: 1.25rem; color: #475569; font-size: 0.9rem; }
+    :focus-visible { outline: 3px solid #0284c7; outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a href="../index.html">&larr; All IWT Practicals</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Static Website Deployment on GitHub Pages</h1>
+    <p>
+      <strong>Lab 45-48 (CO6):</strong> Repository configuration, relative-path static site structure,
+      <code>.nojekyll</code>, and automated GitHub Actions deployment for <code>deepak0544becse26-prog/IWT</code>.
+    </p>
+
+    <section>
+      <h2>1. Repository &amp; Live Pages URL</h2>
+      <ul>
+        <li><strong>Repository:</strong> <a href="https://github.com/deepak0544becse26-prog/IWT" target="_blank" rel="noopener noreferrer">github.com/deepak0544becse26-prog/IWT</a></li>
+        <li><strong>Expected GitHub Pages URL:</strong> <code>https://deepak0544becse26-prog.github.io/IWT/</code></li>
+        <li><strong>Root Entrypoint:</strong> <a href="../index.html"><code>/index.html</code></a> linking all 24 lab modules.</li>
+        <li><strong>Static Bypass:</strong> <code>.nojekyll</code> included at repo root so static files deploy as-is.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>2. Deployment Workflow (GitHub Actions)</h2>
+      <p>
+        The workflow at <code>.github/workflows/deploy-pages.yml</code> automatically publishes the repository to
+        GitHub Pages whenever changes are pushed to <code>main</code> (after enabling Pages &rarr; Source: GitHub Actions
+        in repository Settings).
+      </p>
+      <figure>
+        <figcaption id="deploy-cmd-cap">Git commands used to publish to GitHub:</figcaption>
+        <pre role="region" aria-labelledby="deploy-cmd-cap" tabindex="0"><code>git add .
+git commit -m "Complete 26CSE0106 IWT lab practicals and mini project"
+git push -u origin main</code></pre>
+      </figure>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>26CSE0106 Lab 45-48 &bull; GitHub Pages Deployment</p>
+    </div>
+  </footer>
+</body>
+</html>

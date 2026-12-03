@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 39-40: Corrected &amp; Validated College Website | CO6</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#debug-main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="../index.html">&larr; All IWT Practicals</a>
+      <nav aria-label="College sections">
+        <ul class="nav-list">
+          <li><a href="#admissions">Admissions</a></li>
+          <li><a href="#departments">Departments</a></li>
+          <li><a href="#audit-log">Fixes Applied</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="debug-main" class="container" tabindex="-1">
+    <h1>Chitkara College Website &mdash; Debugged &amp; W3C Validated</h1>
+    <p class="lead">
+      <strong>Lab 39-40 (CO6):</strong> This page is the corrected, aligned, and validated version of
+      <code>buggy.html</code> after inspecting DOM, CSS box alignment, and broken links in Browser Developer Tools.
+    </p>
+
+    <section id="admissions" class="card-grid" aria-labelledby="adm-heading">
+      <h2 id="adm-heading" class="section-title">Verified Campus Sections</h2>
+      <article class="college-card">
+        <img src="../assets/media/campus-lab-600.png" alt="Computer Science Lab graphic" width="600" height="400">
+        <h3>CSE &amp; Engineering Admissions</h3>
+        <p>Properly closed tags, valid relative image paths, and consistent Flexbox/Grid card alignment.</p>
+        <a href="../lab-13-14-form-validation/index.html">Open Registration Form &rarr;</a>
+      </article>
+
+      <article id="departments" class="college-card">
+        <img src="../assets/media/student-card-600.png" alt="Student innovation hub graphic" width="600" height="400">
+        <h3>Departmental Portal</h3>
+        <p>Fixed broken navigation links and replaced invalid CSS properties (e.g., <code>align-item</code>, unclosed braces).</p>
+        <a href="../lab-05-06-semantic-department/index.html">Visit CSE Department &rarr;</a>
+      </article>
+    </section>
+
+    <section id="audit-log" class="audit-panel" aria-labelledby="audit-heading">
+      <h2 id="audit-heading">Defects Identified &amp; Fixed from <code>buggy.html</code></h2>
+      <div class="table-wrap">
+        <table>
+          <caption>DevTools &amp; Markup Validation Audit Log</caption>
+          <thead>
+            <tr>
+              <th scope="col">Issue Category</th>
+              <th scope="col">Defect in <code>buggy.html</code></th>
+              <th scope="col">Resolution in <code>index.html</code> / <code>styles.css</code></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Document Metadata</th>
+              <td>Missing <code>&lt;!DOCTYPE html&gt;</code>, <code>lang</code>, and viewport meta tag.</td>
+              <td>Added HTML5 doctype, <code>lang="en"</code>, and responsive viewport meta.</td>
+            </tr>
+            <tr>
+              <th scope="row">Broken Links &amp; Media</th>
+              <td>Dead link <code>admissions-broken.html</code> and missing <code>alt</code> attribute on image.</td>
+              <td>Pointed to valid <code>../lab-13-14-form-validation/index.html</code> and added descriptive <code>alt</code> + dimensions.</td>
+            </tr>
+            <tr>
+              <th scope="row">HTML Nesting Errors</th>
+              <td>Unclosed <code>&lt;article&gt;</code> and mismatched <code>&lt;h3&gt;...&lt;/h2&gt;</code> tag.</td>
+              <td>Closed all elements properly and normalized sequential heading levels.</td>
+            </tr>
+            <tr>
+              <th scope="row">CSS Syntax &amp; Alignment</th>
+              <td>Typo <code>align-item: centr</code>, missing semicolon, and overflow from fixed widths.</td>
+              <td>Fixed to <code>display: grid</code> with <code>minmax(260px, 1fr)</code> and valid CSS declarations.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>26CSE0106 Lab 39-40 &bull; Website Testing, Debugging &amp; Validation</p>
+    </div>
+  </footer>
+</body>
+</html>

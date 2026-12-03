@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 17-18: Student Portal UI/UX | CO3</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="portal-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">Chitkara Student Hub</a>
+      <nav aria-label="Primary portal">
+        <ul class="nav-links">
+          <li><a href="../index.html">All Labs</a></li>
+          <li><a href="#overview" aria-current="page">Overview</a></li>
+          <li><a href="#courses">My Courses</a></li>
+          <li><a href="#helpdesk">Help Desk</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="overview" class="hero-panel">
+      <span class="tag">Lab 17-18 &bull; CO3 (UI/UX Principles)</span>
+      <h1>Student Academic Portal</h1>
+      <p>
+        Designed around clarity, consistency, visual hierarchy, and immediate system feedback so students can check
+        deadlines, inspect grades, and raise support tickets without friction.
+      </p>
+      <div class="action-row">
+        <a class="btn btn-primary" href="#helpdesk">Submit Support Ticket</a>
+        <button type="button" id="sync-btn" class="btn btn-outline">Check Attendance Status</button>
+      </div>
+      <div id="sync-feedback" class="feedback-banner" role="status" aria-live="polite"></div>
+    </section>
+
+    <section id="courses" aria-labelledby="courses-heading">
+      <h2 id="courses-heading">Enrolled Courses &amp; Progress</h2>
+      <div class="card-grid">
+        <article class="course-card">
+          <h3>26CSE0106 &mdash; Introduction to Web Technologies</h3>
+          <p>Next Milestone: CAT 3 Responsive CSS &amp; Bootstrap Review</p>
+          <p class="meta">Attendance: 94% &bull; Credits: 4</p>
+        </article>
+        <article class="course-card">
+          <h3>26CSE0104 &mdash; Programming Fundamentals</h3>
+          <p>Next Milestone: Lab Evaluation 4 (Arrays &amp; Functions)</p>
+          <p class="meta">Attendance: 91% &bull; Credits: 4</p>
+        </article>
+        <article class="course-card">
+          <h3>26MAT0101 &mdash; Engineering Mathematics</h3>
+          <p>Next Milestone: Unit 3 Problem Set Submission</p>
+          <p class="meta">Attendance: 89% &bull; Credits: 4</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="helpdesk" class="helpdesk-card" aria-labelledby="helpdesk-heading">
+      <h2 id="helpdesk-heading">Quick Student Help Desk Request</h2>
+      <p class="hint">Need a timetable correction or lab access? Submit a concise request for immediate confirmation.</p>
+
+      <form id="ticket-form" action="#submitted" method="POST">
+        <div class="field">
+          <label for="ticket-topic">Request Category</label>
+          <select id="ticket-topic" name="topic" required>
+            <option value="">Select category...</option>
+            <option value="Lab Access">CSE Lab Account / GitHub Access</option>
+            <option value="Timetable">Timetable Clash Resolution</option>
+            <option value="Assessment">CAT Continuous Assessment Query</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="ticket-notes">Describe Your Issue</label>
+          <textarea id="ticket-notes" name="notes" rows="3" required minlength="10" placeholder="Include course code and brief summary..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Send Request</button>
+        <div id="ticket-feedback" class="feedback-banner" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="portal-footer">
+    <div class="container">
+      <p>Chitkara University Student Portal Prototype &bull; Lab 17-18 UI/UX</p>
+    </div>
+  </footer>
+
+  <script>
+    const syncBtn = document.getElementById('sync-btn');
+    const syncFeedback = document.getElementById('sync-feedback');
+    const ticketForm = document.getElementById('ticket-form');
+    const ticketFeedback = document.getElementById('ticket-feedback');
+
+    syncBtn.addEventListener('click', () => {
+      syncFeedback.textContent = 'Attendance synced: All subjects are above the 75% eligibility threshold.';
+      syncFeedback.classList.add('is-visible', 'is-info');
+    });
+
+    ticketForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const topic = document.getElementById('ticket-topic').value;
+      const ticketId = Math.floor(1000 + Math.random() * 9000);
+      ticketFeedback.textContent = `Ticket #CUIET-${ticketId} logged under "${topic}". Confirmation sent to your university email.`;
+      ticketFeedback.classList.add('is-visible', 'is-success');
+      ticketForm.reset();
+    });
+  </script>
+</body>
+</html>

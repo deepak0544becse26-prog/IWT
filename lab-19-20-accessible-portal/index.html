@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 19-20: Accessible Student Portal | WCAG &amp; Semantic HTML</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#portal-main-title">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo-link" href="../index.html">
+        <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 3 2 9l10 6 10-6-10-6Zm0 13.8L4 12v5c0 2.2 3.6 4 8 4s8-1.8 8-4v-5l-8 4.8Z"/>
+        </svg>
+        <span>Accessible Student Portal</span>
+      </a>
+
+      <nav aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="../index.html">All Labs</a></li>
+          <li><a href="#campus-news" aria-current="page">Campus Updates</a></li>
+          <li><a href="#accessibility-checklist">WCAG Checklist</a></li>
+          <li><a href="#feedback-form">Feedback Form</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 id="portal-main-title" tabindex="-1">Accessible College &amp; Student Portal</h1>
+    <p class="lead">
+      <strong>Lab 19-20 (CO3):</strong> Enhanced with skip-to-content navigation, landmark roles, descriptive
+      <code>alt</code> text, keyboard-accessible native <code>&lt;dialog&gt;</code>, explicit labels, and live-region feedback.
+    </p>
+
+    <section id="campus-news" class="panel" aria-labelledby="news-heading">
+      <h2 id="news-heading">Campus Innovation Showcase</h2>
+      <div class="media-split">
+        <img
+          src="../assets/media/student-card-600.png"
+          alt="Chitkara University CSE Student Innovation Showcase blue gradient card"
+          width="600"
+          height="400"
+        >
+        <div>
+          <h3>Inclusive Web Engineering Drive</h3>
+          <p>
+            Every student project hosted on the portal is tested with keyboard-only navigation
+            (<kbd>Tab</kbd>, <kbd>Shift</kbd>+<kbd>Tab</kbd>, <kbd>Enter</kbd>, <kbd>Esc</kbd>) and verified
+            for screen reader clarity.
+          </p>
+          <button type="button" id="open-guidelines-btn" class="btn btn-secondary">
+            View Keyboard Shortcuts Guide
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="accessibility-checklist" class="panel" aria-labelledby="checklist-heading">
+      <h2 id="checklist-heading">Accessibility Features Implemented</h2>
+      <ul>
+        <li><strong>Skip Link:</strong> First <kbd>Tab</kbd> stop jumps directly to the main heading.</li>
+        <li><strong>Landmarks &amp; Headings:</strong> Single <code>&lt;main&gt;</code>, labeled <code>&lt;nav&gt;</code>, and sequential <code>h1 &rarr; h2 &rarr; h3</code>.</li>
+        <li><strong>High-Contrast Focus Ring:</strong> Clear 3px <code>:focus-visible</code> outline on all controls.</li>
+        <li><strong>Accessible Forms:</strong> Explicit <code>for</code>/<code>id</code> labels, hints linked with <code>aria-describedby</code>, and non-color error text.</li>
+        <li><strong>Native Modal Dialog:</strong> Uses <code>&lt;dialog&gt;</code> with <code>.showModal()</code> for automatic focus trapping and <kbd>Esc</kbd> dismissal.</li>
+      </ul>
+    </section>
+
+    <section id="feedback-form" class="panel" aria-labelledby="form-heading">
+      <h2 id="form-heading">Accessibility Feedback Form</h2>
+      <form id="a11y-form" action="#submitted" method="POST" novalidate>
+        <div class="field">
+          <label for="a11y-name">Student Name <span aria-hidden="true">*</span></label>
+          <span id="a11y-name-hint" class="hint">Required: Enter at least 2 characters.</span>
+          <input
+            type="text"
+            id="a11y-name"
+            name="student_name"
+            autocomplete="name"
+            required
+            minlength="2"
+            aria-describedby="a11y-name-hint"
+            aria-invalid="false"
+          >
+          <span id="a11y-name-err" class="error-text" hidden>
+            <span role="img" aria-label="Error">&#9888;&#65039;</span> Please enter your name (at least 2 characters).
+          </span>
+        </div>
+
+        <div class="field">
+          <label for="a11y-email">University Email <span aria-hidden="true">*</span></label>
+          <span id="a11y-email-hint" class="hint">Example: name@chitkara.edu.in</span>
+          <input
+            type="email"
+            id="a11y-email"
+            name="email"
+            autocomplete="email"
+            required
+            aria-describedby="a11y-email-hint"
+            aria-invalid="false"
+          >
+          <span id="a11y-email-err" class="error-text" hidden>
+            <span role="img" aria-label="Error">&#9888;&#65039;</span> Enter a valid email address.
+          </span>
+        </div>
+
+        <fieldset>
+          <legend>Preferred Assistive / Input Mode</legend>
+          <div class="check-row">
+            <input type="checkbox" id="mode-keyboard" name="modes" value="keyboard">
+            <label for="mode-keyboard">Keyboard-only navigation</label>
+          </div>
+          <div class="check-row">
+            <input type="checkbox" id="mode-sr" name="modes" value="screen-reader">
+            <label for="mode-sr">Screen reader (VoiceOver / NVDA)</label>
+          </div>
+          <div class="check-row">
+            <input type="checkbox" id="mode-zoom" name="modes" value="zoom">
+            <label for="mode-zoom">200% browser zoom / large text</label>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="btn btn-primary">Submit Accessibility Report</button>
+      </form>
+
+      <div id="a11y-status" class="status-box" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <dialog id="shortcuts-dialog" aria-labelledby="dialog-title">
+    <h2 id="dialog-title">Keyboard Navigation Shortcuts</h2>
+    <ul>
+      <li><kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd>: Move forward or backward between interactive controls.</li>
+      <li><kbd>Enter</kbd> / <kbd>Space</kbd>: Activate buttons and toggle checkboxes.</li>
+      <li><kbd>Esc</kbd>: Close this modal dialog and return focus to the trigger button.</li>
+    </ul>
+    <form method="dialog">
+      <button type="submit" class="btn btn-primary">Close Guide</button>
+    </form>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>26CSE0106 Lab 19-20 &bull; WCAG 2.1 AA Aligned Student Portal</p>
+    </div>
+  </footer>
+
+  <script>
+    const dialog = document.getElementById('shortcuts-dialog');
+    const openBtn = document.getElementById('open-guidelines-btn');
+    openBtn.addEventListener('click', () => dialog.showModal());
+
+    const form = document.getElementById('a11y-form');
+    const statusBox = document.getElementById('a11y-status');
+    const fields = [
+      { input: document.getElementById('a11y-name'), err: document.getElementById('a11y-name-err'), hint: 'a11y-name-hint' },
+      { input: document.getElementById('a11y-email'), err: document.getElementById('a11y-email-err'), hint: 'a11y-email-hint' }
+    ];
+
+    function validateField({ input, err, hint }) {
+      const valid = input.checkValidity();
+      input.setAttribute('aria-invalid', String(!valid));
+      err.hidden = valid;
+      input.setAttribute('aria-describedby', valid ? hint : `${hint} ${err.id}`);
+      return valid;
+    }
+
+    fields.forEach((f) => {
+      f.input.addEventListener('blur', () => validateField(f));
+      f.input.addEventListener('input', () => {
+        if (f.input.getAttribute('aria-invalid') === 'true') validateField(f);
+      });
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let firstBad = null;
+      fields.forEach((f) => {
+        if (!validateField(f) && !firstBad) firstBad = f.input;
+      });
+      if (firstBad) {
+        firstBad.focus();
+        statusBox.textContent = 'Please fix the highlighted errors before submitting.';
+        return;
+      }
+      statusBox.textContent = `Thank you, ${fields[0].input.value.trim()}! Your accessibility feedback was recorded.`;
+      form.reset();
+      fields.forEach((f) => {
+        f.input.setAttribute('aria-invalid', 'false');
+        f.err.hidden = true;
+      });
+    });
+  </script>
+</body>
+</html>

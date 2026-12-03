@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 33-34: CSS Transforms, Transitions &amp; Keyframes | IWT</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-row">
+      <a href="../index.html">&larr; All IWT Practicals</a>
+      <button type="button" id="motion-toggle" class="btn-toggle">Pause Ambient Animation</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>CSS Transforms, Transitions &amp; Keyframe Animations</h1>
+    <p class="lead">
+      <strong>Lab 33-34 (CO4):</strong> Applies compositor-friendly <code>transform</code>, <code>opacity</code>,
+      <code>transition</code>, and <code>@keyframes</code> animations while respecting
+      <code>prefers-reduced-motion</code> and offering a user pause control.
+    </p>
+
+    <section class="panel" aria-labelledby="gallery-heading">
+      <h2 id="gallery-heading">1. Hover Transform &amp; Image Zoom Cards</h2>
+      <div class="card-grid">
+        <article class="motion-card">
+          <div class="img-frame">
+            <img src="../assets/media/event-hero-800.png" alt="TechFest crimson and navy banner" width="800" height="450">
+          </div>
+          <h3>Scale &amp; Lift Transition</h3>
+          <p>Smoothly translates upward and scales image using <code>transition: transform 0.28s ease</code>.</p>
+          <a class="action-btn" href="#buttons-heading">Explore Buttons &rarr;</a>
+        </article>
+
+        <article class="motion-card">
+          <div class="img-frame">
+            <img src="../assets/media/campus-lab-600.png" alt="Campus CSE lab gradient graphic" width="600" height="400">
+          </div>
+          <h3>2D Rotate &amp; Tilt Effect</h3>
+          <p>Rotates badge accent and elevates card smoothly on hover or keyboard focus-within.</p>
+          <a class="action-btn" href="#keyframes-heading">View Keyframes &rarr;</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="buttons-heading" class="panel">
+      <h2>2. Interactive Button Transitions</h2>
+      <div class="btn-showcase">
+        <button type="button" class="demo-btn btn-lift">Translate Lift Button</button>
+        <button type="button" class="demo-btn btn-sweep">Color &amp; Scale Button</button>
+        <span class="pulse-badge" id="live-badge">Live Workshop Status</span>
+      </div>
+    </section>
+
+    <section id="keyframes-heading" class="panel">
+      <h2>3. Keyframe Animations (Compositor-Only + Reduced Motion Safe)</h2>
+      <div class="kf-stage" id="kf-stage">
+        <div class="orbit-ring" aria-hidden="true">
+          <span class="orbit-dot"></span>
+        </div>
+        <div class="kf-copy">
+          <h3>Continuous Orbit &amp; Gentle Float</h3>
+          <p>
+            Driven by <code>@keyframes spin-orbit</code> and <code>@keyframes float-card</code> inside
+            <code>@media (prefers-reduced-motion: no-preference)</code>. Use the header button to pause at any time.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>26CSE0106 Lab 33-34 &bull; Transforms, Transitions &amp; Keyframes</p>
+    </div>
+  </footer>
+
+  <script>
+    const toggleBtn = document.getElementById('motion-toggle');
+    const stage = document.getElementById('kf-stage');
+    const badge = document.getElementById('live-badge');
+
+    toggleBtn.addEventListener('click', () => {
+      const paused = stage.classList.toggle('is-paused');
+      badge.classList.toggle('is-paused', paused);
+      toggleBtn.textContent = paused ? 'Resume Ambient Animation' : 'Pause Ambient Animation';
+    });
+  </script>
+</body>
+</html>

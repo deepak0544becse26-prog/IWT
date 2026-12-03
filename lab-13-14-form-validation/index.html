@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 13-14: HTML5 Form Validation | Student Registration</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html">&larr; All IWT Practicals</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Validated Student Registration Form</h1>
+    <p class="lead">
+      <strong>Lab 13-14 (CO2):</strong> Native HTML5 constraint validation (<code>required</code>, <code>pattern</code>,
+      <code>min</code>, <code>max</code>, <code>minlength</code>, <code>maxlength</code>, <code>type="email"</code>)
+      paired with <code>:user-invalid</code> / <code>:user-valid</code> and synchronized <code>aria-invalid</code> announcements.
+    </p>
+
+    <form id="validated-form" action="#submitted" method="POST" aria-labelledby="reg-heading">
+      <h2 id="reg-heading">Student Details</h2>
+
+      <div class="field">
+        <label for="full-name">Full Name <span class="req" aria-hidden="true">*</span></label>
+        <span id="name-hint" class="hint">2 to 60 characters (letters, spaces, periods, or hyphens).</span>
+        <input
+          type="text"
+          id="full-name"
+          name="full_name"
+          autocomplete="name"
+          required
+          minlength="2"
+          maxlength="60"
+          pattern="[\p{L}\.\- ]{2,60}"
+          aria-describedby="name-hint"
+          data-error="name-error"
+        >
+        <div id="name-error" class="error-msg">
+          <span role="img" aria-label="Error">&#10060;</span> Enter your full name (2&ndash;60 characters, letters only).
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="roll-number">University Roll Number <span class="req" aria-hidden="true">*</span></label>
+        <span id="roll-hint" class="hint">Exactly 10 digits (e.g., 2610990544).</span>
+        <input
+          type="text"
+          id="roll-number"
+          name="roll_number"
+          inputmode="numeric"
+          autocorrect="off"
+          autocapitalize="none"
+          spellcheck="false"
+          required
+          minlength="10"
+          maxlength="10"
+          pattern="\d{10}"
+          aria-describedby="roll-hint"
+          data-error="roll-error"
+        >
+        <div id="roll-error" class="error-msg">
+          <span role="img" aria-label="Error">&#10060;</span> Roll number must be exactly 10 digits.
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="email">College Email <span class="req" aria-hidden="true">*</span></label>
+        <span id="email-hint" class="hint">Format: name@chitkara.edu.in</span>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          autocomplete="email"
+          inputmode="email"
+          autocorrect="off"
+          autocapitalize="none"
+          spellcheck="false"
+          required
+          maxlength="100"
+          aria-describedby="email-hint"
+          data-error="email-error"
+        >
+        <div id="email-error" class="error-msg">
+          <span role="img" aria-label="Error">&#10060;</span> Enter a valid email address such as name@chitkara.edu.in.
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="age">Age (Years) <span class="req" aria-hidden="true">*</span></label>
+        <span id="age-hint" class="hint">Allowed range: 16 to 35 years.</span>
+        <input
+          type="number"
+          id="age"
+          name="age"
+          required
+          min="16"
+          max="35"
+          step="1"
+          aria-describedby="age-hint"
+          data-error="age-error"
+        >
+        <div id="age-error" class="error-msg">
+          <span role="img" aria-label="Error">&#10060;</span> Age must be between 16 and 35.
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="semester">Current Semester <span class="req" aria-hidden="true">*</span></label>
+        <span id="sem-hint" class="hint">Enter semester number from 1 to 8.</span>
+        <input
+          type="number"
+          id="semester"
+          name="semester"
+          required
+          min="1"
+          max="8"
+          aria-describedby="sem-hint"
+          data-error="sem-error"
+        >
+        <div id="sem-error" class="error-msg">
+          <span role="img" aria-label="Error">&#10060;</span> Semester must be between 1 and 8.
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="password">Portal Password <span class="req" aria-hidden="true">*</span></label>
+        <ul id="password-rules" class="rules-list">
+          <li>At least 8 characters (maximum 32)</li>
+          <li>One uppercase and one lowercase letter</li>
+          <li>One digit and one special character</li>
+        </ul>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          autocomplete="new-password"
+          required
+          minlength="8"
+          maxlength="32"
+          pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[\W_]).{8,32}"
+          aria-describedby="password-rules"
+          data-error="password-error"
+        >
+        <div id="password-error" class="error-msg">
+          <span role="img" aria-label="Error">&#10060;</span> Password does not meet all requirements listed above.
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="branch">Branch <span class="req" aria-hidden="true">*</span></label>
+        <select id="branch" name="branch" required data-error="branch-error">
+          <option value="">-- Select Branch --</option>
+          <option value="CSE">B.E. Computer Science &amp; Engineering</option>
+          <option value="CSE-AI">B.E. CSE (AI &amp; ML)</option>
+          <option value="ECE">B.E. Electronics &amp; Communication</option>
+        </select>
+        <div id="branch-error" class="error-msg">
+          <span role="img" aria-label="Error">&#10060;</span> Please select your engineering branch.
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" id="submit-btn">Validate &amp; Submit</button>
+        <button type="reset">Reset</button>
+      </div>
+
+      <div id="submit-status" class="success-msg" role="status" aria-live="polite"></div>
+    </form>
+  </main>
+
+  <script src="validation.js" defer></script>
+</body>
+</html>

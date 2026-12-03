@@ -1,0 +1,38 @@
+<!-- INTENTIONALLY BUGGY ARCHIVE FOR LAB 39-40 DEVTOOLS DEBUGGING DEMO -->
+<html>
+<head>
+  <title>Buggy College Page</title>
+  <style>
+    .broken-grid {
+      display: flex;
+      align-item: centr;
+      width: 1400px;
+    }
+    .card {
+      padding: 20px
+      background: #fff
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="admissions-broken.html">Admissions (404 Broken Link)</a>
+      <a href="#missing-section">Jump to Nowhere</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Buggy College Page</h1>
+    <div class="broken-grid">
+      <article class="card">
+        <img src="../assets/media/campus-lab-600.png">
+        <h3>CSE Department</h2>
+        <p>Unclosed article, missing alt text, mismatched closing h2, and fixed 1400px overflow.
+      <article class="card">
+        <h3>Second Card</h3>
+        <p>Misaligned due to unclosed sibling article.</p>
+      </article>
+    </div>
+  </main>
+</body>
+</html>

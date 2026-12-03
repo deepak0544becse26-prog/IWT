@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 9-10: College Event Media Showcase | HTML5 Media</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; color: #0f172a; background: #f8fafc; }
+    .container { inline-size: min(100% - 2rem, 62rem); margin-inline: auto; }
+    header { background: #ffffff; border-block-end: 1px solid #cbd5e1; padding-block: 0.9rem; }
+    nav ul { display: flex; flex-wrap: wrap; gap: 1rem; list-style: none; margin: 0; padding: 0; }
+    nav a { color: #0f4c81; font-weight: 600; text-decoration: none; }
+    main { padding-block: 2rem; }
+    section { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 1.5rem; margin-block-end: 1.5rem; }
+    figure { margin: 1rem 0 0; }
+    figcaption { margin-block-start: 0.5rem; color: #475569; font-size: 0.95rem; }
+    img, video { display: block; max-inline-size: 100%; block-size: auto; border-radius: 8px; }
+    audio { inline-size: 100%; max-inline-size: 32rem; margin-block: 0.75rem; }
+    details { margin-block-start: 0.75rem; background: #f1f5f9; padding: 0.75rem 1rem; border-radius: 8px; }
+    summary { font-weight: 600; cursor: pointer; }
+    footer { border-block-start: 1px solid #cbd5e1; padding-block: 1.25rem; color: #475569; font-size: 0.9rem; }
+    :focus-visible { outline: 3px solid #0284c7; outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav aria-label="Event media sections">
+        <ul>
+          <li><a href="../index.html">&larr; All Labs</a></li>
+          <li><a href="#gallery">Event Banner</a></li>
+          <li><a href="#audio-section">Opening Chime Audio</a></li>
+          <li><a href="#video-section">Promo Video</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Chitkara TechFest 2026 &mdash; College Event Media</h1>
+    <p>
+      <strong>Lab 9-10 (CO2):</strong> Incorporating HTML5 images, audio, and video with explicit dimensions,
+      <code>alt</code> text, <code>poster</code>, WebVTT <code>&lt;track&gt;</code> captions, and accessible transcripts.
+    </p>
+
+    <section id="gallery">
+      <h2>1. Event Banner &amp; Campus Showcase (&lt;img&gt; + &lt;figure&gt;)</h2>
+      <figure>
+        <img
+          src="../assets/media/event-hero-800.png"
+          alt="Chitkara TechFest 2026 blue and crimson geometric event banner"
+          width="800"
+          height="450"
+          fetchpriority="high"
+        >
+        <figcaption>Figure 1: Official TechFest 2026 opening keynote banner (800&times;450 reserved aspect ratio).</figcaption>
+      </figure>
+
+      <figure>
+        <img
+          src="../assets/media/campus-lab-600.png"
+          alt="Computer Science & Engineering Web Technologies Lab gradient graphic"
+          width="600"
+          height="400"
+          loading="lazy"
+        >
+        <figcaption>Figure 2: CSE Innovation &amp; Web Lab venue banner (lazy-loaded below the fold).</figcaption>
+      </figure>
+    </section>
+
+    <section id="audio-section">
+      <h2>2. Inaugural Campus Chime (&lt;audio&gt; + Transcript)</h2>
+      <p>Play the event opening chime using native HTML5 audio controls (auto-play disabled for accessibility).</p>
+      <audio controls preload="metadata" aria-describedby="audio-transcript">
+        <source src="../assets/media/campus-chime.wav" type="audio/wav">
+        Your browser does not support the HTML5 audio element.
+      </audio>
+      <details id="audio-transcript">
+        <summary>View Audio Transcript</summary>
+        <p>[00:00&ndash;00:03] Four ascending C-major bell notes (C5, E5, G5, C6) signaling the start of the TechFest keynote.</p>
+      </details>
+    </section>
+
+    <section id="video-section">
+      <h2>3. Event Promo Video (&lt;video&gt; + Poster + Captions)</h2>
+      <p>Includes explicit width/height to prevent layout shift, a poster frame, and synchronous WebVTT captions.</p>
+      <figure>
+        <video
+          controls
+          width="640"
+          height="360"
+          poster="../assets/media/event-poster.png"
+          preload="metadata"
+        >
+          <source src="../assets/media/event-promo.mp4" type="video/mp4">
+          <track src="../assets/media/event-captions.vtt" kind="captions" srclang="en" label="English" default>
+          Your browser does not support HTML5 video playback.
+        </video>
+        <figcaption>Figure 3: TechFest 2026 animated promo clip with English WebVTT captions.</figcaption>
+      </figure>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>26CSE0106 Lab 9-10 &bull; HTML5 Multimedia &amp; Accessibility</p>
+    </div>
+  </footer>
+</body>
+</html>

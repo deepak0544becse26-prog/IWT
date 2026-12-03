@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 3-4: Personal Profile | HTML5 Fundamentals</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <style>
+    :root { color-scheme: light; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+      color: #1e293b;
+      background: #f8fafc;
+    }
+    .container { inline-size: min(100% - 2rem, 54rem); margin-inline: auto; padding-block: 1.5rem; }
+    header, footer { background: #ffffff; border-block: 1px solid #cbd5e1; padding-block: 0.9rem; }
+    nav ul { display: flex; flex-wrap: wrap; gap: 1rem; list-style: none; margin: 0; padding: 0; }
+    a { color: #0f4c81; }
+    section { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 1.25rem; margin-block: 1.25rem; }
+    :focus-visible { outline: 3px solid #0284c7; outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <!-- Header landmark containing page navigation -->
+  <header>
+    <div class="container">
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="../index.html">&larr; All Practicals</a></li>
+          <li><a href="#about">About Me</a></li>
+          <li><a href="#academics">Academics</a></li>
+          <li><a href="#formatting">Formatting Demo</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main content landmark -->
+  <main class="container">
+    <h1>Deepak &mdash; Personal Profile</h1>
+    <p>
+      <strong>Lab 3-4 (CO2):</strong> Basic HTML5 document demonstrating document structure, heading hierarchy,
+      paragraphs, text formatting tags, HTML comments, and hyperlinks.
+    </p>
+
+    <!-- Section 1: About -->
+    <section id="about">
+      <h2>About Me</h2>
+      <p>
+        Hello! I am a <strong>Bachelor of Engineering (B.E.)</strong> student in
+        <em>Computer Science &amp; Engineering</em> at
+        <abbr title="Chitkara University Institute of Engineering and Technology">CUIET</abbr>, Chitkara University
+        (Batch 2026&ndash;2030).
+      </p>
+      <p>
+        My current focus areas include <mark>Semantic HTML5</mark>, responsive CSS layout, and clean software
+        engineering practices.
+      </p>
+    </section>
+
+    <!-- Section 2: Academics & Skills -->
+    <section id="academics">
+      <h2>Academic Details</h2>
+      <h3>Enrolled Course</h3>
+      <p>
+        Course: <strong>Introduction to Web Technologies</strong> (Code: <code>26CSE0106</code>)<br>
+        University Email: <a href="mailto:deepak0544.becse26@chitkara.edu.in">deepak0544.becse26@chitkara.edu.in</a>
+      </p>
+      <h3>Learning Goals</h3>
+      <p>
+        Building accessible, standards-compliant static websites and deploying them on GitHub Pages.
+      </p>
+    </section>
+
+    <!-- Section 3: HTML5 Text Formatting Showcase -->
+    <section id="formatting">
+      <h2>HTML5 Text Formatting Elements</h2>
+      <p>
+        Below are standard inline text formatting elements used semantically in HTML5:
+      </p>
+      <ul>
+        <li><code>&lt;strong&gt;</code>: <strong>Strong importance</strong> for key terms.</li>
+        <li><code>&lt;em&gt;</code>: <em>Stressed emphasis</em> within a sentence.</li>
+        <li><code>&lt;mark&gt;</code>: <mark>Highlighted text</mark> for relevance.</li>
+        <li><code>&lt;small&gt;</code>: <small>Side comments or copyright notes.</small></li>
+        <li><code>&lt;del&gt;</code> &amp; <code>&lt;ins&gt;</code>: Course credits updated from <del>03</del> to <ins>04</ins>.</li>
+        <li><code>&lt;sub&gt;</code> &amp; <code>&lt;sup&gt;</code>: Water is H<sub>2</sub>O and 2<sup>5</sup> = 32.</li>
+      </ul>
+    </section>
+
+    <!-- Section 4: Hyperlinks -->
+    <section id="contact">
+      <h2>Hyperlinks &amp; References</h2>
+      <p>
+        Explore my GitHub profile at
+        <a href="https://github.com/deepak0544becse26-prog" target="_blank" rel="noopener noreferrer">
+          github.com/deepak0544becse26-prog
+        </a>
+        or review the
+        <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noopener noreferrer">
+          MDN HTML Documentation
+        </a>.
+      </p>
+      <p><a href="#about">Back to About Me &uarr;</a></p>
+    </section>
+  </main>
+
+  <!-- Footer landmark -->
+  <footer>
+    <div class="container">
+      <p><small>&copy; 2026 Deepak &bull; 26CSE0106 Lab 3-4</small></p>
+    </div>
+  </footer>
+</body>
+</html>

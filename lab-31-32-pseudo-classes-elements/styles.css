@@ -1,0 +1,218 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.65;
+  color: #0f172a;
+  background: #f8fafc;
+}
+
+::selection {
+  background: #0f4c81;
+  color: #ffffff;
+}
+
+.container {
+  inline-size: min(100% - 2rem, 60rem);
+  margin-inline: auto;
+}
+
+.site-header {
+  background: #ffffff;
+  border-block-end: 1px solid #cbd5e1;
+  padding-block: 0.9rem;
+}
+
+.site-header a {
+  color: #0f4c81;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+main {
+  padding-block: 2rem;
+}
+
+.lead {
+  color: #475569;
+}
+
+.panel {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-block-end: 1.5rem;
+}
+
+/* CSS counter + ::before functional badge */
+.step-cards {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  counter-reset: step;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.step-cards li {
+  counter-increment: step;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 1.15rem;
+  position: relative;
+}
+
+.step-cards li::before {
+  content: "Step " counter(step);
+  display: inline-block;
+  background: #0f4c81;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  margin-block-end: 0.5rem;
+}
+
+.step-cards h3 {
+  margin-block: 0.2rem 0.4rem;
+  font-size: 1.05rem;
+}
+
+/* ::first-letter & external link ::after */
+.editorial-copy::first-letter {
+  font-size: 2.3rem;
+  font-weight: 800;
+  color: #9f1239;
+  float: inline-start;
+  line-height: 1;
+  margin-inline-end: 0.45rem;
+}
+
+a[target="_blank"] {
+  color: #0f4c81;
+  font-weight: 700;
+}
+
+a[target="_blank"]::after {
+  content: " \2197";
+  font-size: 0.9em;
+}
+
+a[target="_blank"]:hover {
+  color: #9f1239;
+}
+
+.fancy-quote {
+  position: relative;
+  margin: 1.25rem 0 0;
+  padding: 1rem 1.5rem;
+  background: #f8fafc;
+  border-inline-start: 4px solid #9f1239;
+  border-radius: 0 10px 10px 0;
+  font-style: italic;
+}
+
+.fancy-quote::before {
+  content: "\201C";
+  font-size: 2.2rem;
+  line-height: 0;
+  vertical-align: -0.35rem;
+  color: #9f1239;
+  margin-inline-end: 0.25rem;
+}
+
+.fancy-quote::after {
+  content: "\201D";
+  font-size: 2.2rem;
+  line-height: 0;
+  vertical-align: -0.35rem;
+  color: #9f1239;
+  margin-inline-start: 0.2rem;
+}
+
+/* Interactive :checked and :has() */
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-block-end: 1.5rem;
+}
+
+.task-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.task-row input {
+  inline-size: 1.2rem;
+  block-size: 1.2rem;
+  accent-color: #15803d;
+}
+
+.task-row:has(input:checked) {
+  background: #ecfdf5;
+  border-color: #10b981;
+}
+
+.task-row input:checked + label {
+  text-decoration: line-through;
+  color: #065f46;
+}
+
+/* Table nth-child pseudo-class */
+.zebra-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+
+.zebra-table caption {
+  text-align: start;
+  font-weight: 700;
+  margin-block-end: 0.5rem;
+}
+
+.zebra-table th,
+.zebra-table td {
+  border: 1px solid #cbd5e1;
+  padding: 0.65rem 0.8rem;
+  text-align: start;
+}
+
+.zebra-table thead th {
+  background: #0f172a;
+  color: #ffffff;
+}
+
+.zebra-table tbody tr:nth-child(even) {
+  background: #f1f5f9;
+}
+
+.zebra-table tbody tr:hover {
+  background: #e0f2fe;
+}
+
+.site-footer {
+  border-block-start: 1px solid #cbd5e1;
+  padding-block: 1.25rem;
+  color: #475569;
+  font-size: 0.9rem;
+}
+
+:focus-visible {
+  outline: 3px solid #0284c7;
+  outline-offset: 2px;
+}

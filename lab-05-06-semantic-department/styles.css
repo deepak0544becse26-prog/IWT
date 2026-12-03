@@ -1,0 +1,145 @@
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #cbd5e1;
+  --brand: #9f1239;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+}
+
+.skip-link {
+  position: absolute;
+  inset-inline-start: -9999px;
+}
+
+.skip-link:focus {
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  padding: 0.5rem 0.85rem;
+  background: var(--brand);
+  color: #ffffff;
+  border-radius: 6px;
+}
+
+.container {
+  inline-size: min(100% - 2rem, 66rem);
+  margin-inline: auto;
+}
+
+.dept-header {
+  background: #0f172a;
+  color: #f8fafc;
+  padding-block: 1rem;
+}
+
+.header-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #cbd5e1;
+}
+
+.brand {
+  margin: 0.15rem 0 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-list a {
+  color: #f8fafc;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.35rem 0.5rem;
+  border-radius: 6px;
+}
+
+.nav-list a:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.layout-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  padding-block: 2rem;
+}
+
+@media (min-width: 780px) {
+  .layout-grid {
+    grid-template-columns: 2fr 1fr;
+    align-items: start;
+  }
+}
+
+.story-card,
+.sidebar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.25rem;
+}
+
+.story-card + .story-card {
+  margin-block-start: 1rem;
+}
+
+.notice-item + .notice-item {
+  border-block-start: 1px solid var(--border);
+  padding-block-start: 0.9rem;
+  margin-block-start: 0.9rem;
+}
+
+.notice-item h3 {
+  margin-block: 0 0.25rem;
+  font-size: 1rem;
+  color: var(--brand);
+}
+
+.notice-item p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.dept-footer {
+  background: #ffffff;
+  border-block-start: 1px solid var(--border);
+  padding-block: 1.25rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+:focus-visible {
+  outline: 3px solid #38bdf8;
+  outline-offset: 2px;
+}
